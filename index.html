@@ -1,15 +1,18 @@
-```html
 <!DOCTYPE html>
 <html lang="fi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0b1120">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Matikka Welho">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f97316' stroke='%230b1120' stroke-width='4'/%3E%3Cpath d='M2 32h60M32 2v60M11 11c12 12 12 30 0 42M53 11c-12 12-12 30 0 42' fill='none' stroke='%230b1120' stroke-width='3.5'/%3E%3C/svg%3E">
-  <title>Matikka Welho – Tie PHYK:hon 2027</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icon.png">
+  <link rel="icon" type="image/png" href="./icon.png">
+  <link rel="alternate icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Ccircle cx='32' cy='40' r='17' fill='%23f97316' stroke='%230b1120' stroke-width='2'/%3E%3Cpath d='M15 40h34M32 23v34M21 28c6 7 6 17 0 24M43 28c-6 7-6 17 0 24' fill='none' stroke='%237c2d12' stroke-width='1.8'/%3E%3Cpath d='M14 27c10-4 26-4 36 0l-3 3c-10-3-20-3-30 0z' fill='%231d4ed8' stroke='%23fbbf24' stroke-width='1.5'/%3E%3Cpath d='M21 26L33 6l10 20z' fill='%231e40af' stroke='%23fbbf24' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M21 24c7-2 15-2 22 0' fill='none' stroke='%23fbbf24' stroke-width='2.5'/%3E%3Cpolygon points='33,13 34,16 37,16 34.5,18 35.5,21 33,19 30.5,21 31.5,18 29,16 32,16' fill='%23fbbf24'/%3E%3C/svg%3E">
+  <title>Matikka Welho</title>
   <style>
     /* ==========================================================================
        1. DESIGN TOKENS & RESET (Dark Arena Theme — 100% Offline)
@@ -81,44 +84,43 @@
        ========================================================================== */
     .top-header {
       position: sticky; top: 0; z-index: 40;
-      height: var(--hdr-h);
+      height: calc(var(--hdr-h) + env(safe-area-inset-top, 0px));
       background: rgba(11, 17, 32, 0.9);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       display: flex; align-items: center; justify-content: space-between;
-      padding: 0 14px;
+      padding: max(0px, env(safe-area-inset-top)) 14px 0;
     }
 
     .brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 1rem; letter-spacing: -0.02em; }
     .brand-icon {
-      width: 34px; height: 34px; border-radius: 10px;
-      background: linear-gradient(135deg, var(--orange), #c2410c);
-      display: flex; align-items: center; justify-content: center; font-size: 1.15rem;
-      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.35);
+      width: 36px; height: 36px; border-radius: 10px;
+      background: #0b1120; border: 1px solid rgba(251, 191, 36, 0.35);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.28);
     }
-    .brand-sub { display: block; font-size: 0.68rem; font-weight: 600; color: var(--text-muted); line-height: 1; margin-top: 2px; }
+    .brand-icon img, .brand-icon svg { width: 100%; height: 100%; display: block; object-fit: cover; }
 
-    .header-actions { display: flex; align-items: center; gap: 7px; }
+    .header-actions { display: flex; align-items: center; gap: 6px; }
     .pill-stat {
       display: inline-flex; align-items: center; gap: 4px;
       background: var(--card); border: 1px solid var(--border);
-      padding: 5px 9px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+      padding: 5px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
     }
     .pill-stat.streak { color: var(--gold); border-color: rgba(251, 191, 36, 0.35); }
     .pill-stat.xp { color: var(--sky); border-color: rgba(56, 189, 248, 0.35); }
 
-    .icon-btn {
-      width: 36px; height: 36px; border-radius: 10px;
-      background: var(--card); border: 1px solid var(--border); color: var(--text-muted);
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer; font-size: 1.05rem; transition: background 0.15s, color 0.15s;
+    .install-hdr-btn {
+      display: inline-flex; align-items: center; gap: 4px;
+      height: 34px; padding: 0 9px; border-radius: 9px;
+      background: var(--orange-soft); border: 1px solid rgba(249, 115, 22, 0.5);
+      color: var(--orange); font-family: inherit; font-size: 0.75rem; font-weight: 800;
+      cursor: pointer; white-space: nowrap; transition: background 0.15s, transform 0.1s;
     }
-    .icon-btn:hover { background: var(--card-hover); color: var(--text); }
-
-    .main-content { flex: 1; padding: 15px 14px calc(var(--nav-h) + 26px); overflow-x: hidden; }
-    .main-content.session-active { padding-bottom: 28px; }
-
+    .install-hdr-btn:active { transform: scale(0.96); }
+    .install-hdr-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
     .view { display: none; animation: fadeIn 0.2s ease-out; }
     .view.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
@@ -127,12 +129,12 @@
 
     .bottom-nav {
       position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
-      width: 100%; max-width: 540px; height: var(--nav-h);
+      width: 100%; max-width: 540px; height: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px));
       background: rgba(11, 17, 32, 0.95);
       backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
       display: grid; grid-template-columns: repeat(5, 1fr);
-      z-index: 50; padding-bottom: env(safe-area-inset-bottom, 0);
+      z-index: 50; padding-bottom: max(0px, env(safe-area-inset-bottom));
     }
     .bottom-nav.hidden { display: none; }
     .nav-item {
@@ -305,16 +307,45 @@
     }
     .ms-chip strong { color: var(--gold); display: block; font-size: 0.78rem; }
 
-    /* ==========================================================================
-       6. SESSION / QUESTION VIEW
-       ========================================================================== */
-    .session-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
-
-    .paper-reminder {
-      display: flex; align-items: center; gap: 6px;
-      background: rgba(251, 191, 36, 0.1); border: 1px dashed rgba(251, 191, 36, 0.45);
-      color: #fde68a; padding: 6px 10px; border-radius: var(--r-sm);
-      font-size: 0.76rem; font-weight: 600; margin-bottom: 12px;
+    /* PWA Install Banner */
+    .install-banner {
+      display: flex; align-items: center; gap: 11px;
+      background: linear-gradient(135deg, rgba(29, 78, 216, 0.22), rgba(249, 115, 22, 0.14));
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      border-radius: var(--r-md); padding: 11px 12px; margin-bottom: 12px;
+      position: relative;
+    }
+    .install-banner-icon {
+      width: 40px; height: 40px; border-radius: 10px; overflow: hidden;
+      flex-shrink: 0; border: 1px solid rgba(251, 191, 36, 0.35); background: #0b1120;
+    }
+    .install-banner-icon img, .install-banner-icon svg { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .install-banner-body { flex: 1; min-width: 0; padding-right: 16px; }
+    .install-banner-title { font-size: 0.84rem; font-weight: 800; line-height: 1.2; color: var(--text); }
+    .install-banner-sub { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; line-height: 1.25; }
+    .install-banner-close {
+      position: absolute; top: 6px; right: 6px;
+      width: 24px; height: 24px; border-radius: 6px;
+      background: transparent; border: none; color: var(--text-muted);
+      font-size: 1rem; line-height: 1; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .install-banner-btn {
+      width: auto; min-height: 34px; padding: 6px 11px; font-size: 0.76rem;
+      border-radius: 9px; margin-top: 7px;
+    }
+    .install-steps {
+      list-style: none; padding: 0; margin: 0 0 14px; display: flex; flex-direction: column; gap: 9px;
+    }
+    .install-steps li {
+      display: flex; align-items: flex-start; gap: 10px;
+      background: #0b1120; border: 1px solid var(--border);
+      border-radius: var(--r-sm); padding: 9px 11px; font-size: 0.84rem; color: var(--text);
+    }
+    .install-step-num {
+      width: 22px; height: 22px; border-radius: 6px; background: var(--orange-soft);
+      color: var(--orange); font-weight: 800; font-size: 0.76rem;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
 
     .question-text {
@@ -447,10 +478,25 @@
 <div class="app-shell">
   <header class="top-header">
     <div class="brand">
-      <div class="brand-icon">🏀</div>
-      <div>Matikka Welho<span class="brand-sub">Tie PHYK:hon 2027</span></div>
+      <div class="brand-icon">
+        <img src="./icon.png" alt="Matikka Welho" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+        <svg viewBox="0 0 64 64" style="display:none;" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0b1120"/>
+          <circle cx="32" cy="40" r="17" fill="#f97316" stroke="#0b1120" stroke-width="2"/>
+          <path d="M15 40h34M32 23v34M21 28c6 7 6 17 0 24M43 28c-6 7-6 17 0 24" fill="none" stroke="#7c2d12" stroke-width="1.8"/>
+          <path d="M14 27c10-4 26-4 36 0l-3 3c-10-3-20-3-30 0z" fill="#1d4ed8" stroke="#fbbf24" stroke-width="1.5"/>
+          <path d="M21 26L33 6l10 20z" fill="#1e40af" stroke="#fbbf24" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M21 24c7-2 15-2 22 0" fill="none" stroke="#fbbf24" stroke-width="2.5"/>
+          <polygon points="33,13 34,16 37,16 34.5,18 35.5,21 33,19 30.5,21 31.5,18 29,16 32,16" fill="#fbbf24"/>
+        </svg>
+      </div>
+      <div>Matikka Welho</div>
     </div>
     <div class="header-actions">
+      <button class="install-hdr-btn" id="btn-install-hdr" onclick="triggerInstall()" style="display:none;" aria-label="Asenna sovellus">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Asenna
+      </button>
       <div class="pill-stat streak" title="Päiväputki">🔥 <span id="hdr-streak">0</span></div>
       <div class="pill-stat xp" title="Kokemuspisteet">⚡ <span id="hdr-xp">0</span></div>
       <button class="icon-btn" id="btn-sound" aria-label="Äänet">🔊</button>
@@ -485,6 +531,13 @@
       <button class="btn btn-secondary btn-sm" id="modal-cancel">Peruuta</button>
       <button class="btn btn-primary btn-sm" id="modal-confirm">Vahvista</button>
     </div>
+  </div>
+</div>
+<div class="modal-backdrop" id="install-modal-backdrop" onclick="if(event.target===this)closeInstallModal()">
+  <div class="modal-box">
+    <h3 id="install-modal-title">Asenna Matikka Welho</h3>
+    <div id="install-modal-content"></div>
+    <button class="btn btn-primary btn-sm" onclick="closeInstallModal()">Selvä!</button>
   </div>
 </div>
 <input type="file" id="import-file" accept=".json,application/json" style="display:none;">
@@ -1228,6 +1281,32 @@ function checkAnswer(raw, expected) {
 /* ============================================================================
    8. RENDER: KOTI
    ============================================================================ */
+function renderInstallBannerHtml() {
+  if (isAppInstalled() || sessionStorage.getItem('mw_install_banner_dismissed') === '1') return '';
+  return `
+    <div class="install-banner" id="install-banner">
+      <button class="install-banner-close" onclick="dismissInstallBanner()" aria-label="Sulje">×</button>
+      <div class="install-banner-icon">
+        <img src="./icon.png" alt="Matikka Welho" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+        <svg viewBox="0 0 64 64" style="display:none;" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0b1120"/>
+          <circle cx="32" cy="40" r="17" fill="#f97316" stroke="#0b1120" stroke-width="2"/>
+          <path d="M15 40h34M32 23v34M21 28c6 7 6 17 0 24M43 28c-6 7-6 17 0 24" fill="none" stroke="#7c2d12" stroke-width="1.8"/>
+          <path d="M14 27c10-4 26-4 36 0l-3 3c-10-3-20-3-30 0z" fill="#1d4ed8" stroke="#fbbf24" stroke-width="1.5"/>
+          <path d="M21 26L33 6l10 20z" fill="#1e40af" stroke="#fbbf24" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M21 24c7-2 15-2 22 0" fill="none" stroke="#fbbf24" stroke-width="2.5"/>
+          <polygon points="33,13 34,16 37,16 34.5,18 35.5,21 33,19 30.5,21 31.5,18 29,16 32,16" fill="#fbbf24"/>
+        </svg>
+      </div>
+      <div class="install-banner-body">
+        <div class="install-banner-title">Asenna sovellukseksi</div>
+        <div class="install-banner-sub">Toimii koko ruudulla ilman osoitepalkkia.</div>
+        <button class="btn btn-primary install-banner-btn" onclick="triggerInstall()">Asenna sovellus</button>
+      </div>
+    </div>
+  `;
+}
+
 function renderKoti() {
   const now = new Date();
   const exam = new Date(EXAM_ISO);
@@ -1243,6 +1322,7 @@ function renderKoti() {
   const due = getDueMistakes().length;
 
   document.getElementById('view-koti').innerHTML = `
+    ${renderInstallBannerHtml()}
     <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:12px;">
       <div>
         <div class="text-xs text-muted fw-700">${rank.cur.icon} ${rank.cur.title.toUpperCase()} • ${state.xp} XP</div>
@@ -1602,363 +1682,108 @@ function confirmReset() {
 }
 
 /* ============================================================================
-   12. SESSION ENGINE (Workout Arc, Practice & Exam)
+   13. PWA INSTALL & SERVICE WORKER
    ============================================================================ */
-let session = null;
-let examTimer = null;
+let deferredPrompt = null;
 
-function startDailyWorkout(isOvertime = false) {
-  const mode = getTodayMode();
-  const total = isOvertime ? 5 : Math.max(1, mode.target - getTodayCount());
-  const used = new Set();
-  const items = [];
-
-  // Pull up to 2 due mistakes first
-  const due = shuffle(getDueMistakes()).slice(0, Math.min(2, total));
-  due.forEach(m => {
-    used.add(m.q.id);
-    items.push({ ...m.q, role: 'uusinta', isMistake: true });
-  });
-
-  const rem = total - items.length;
-  // Topic mix: ~50% sanalliset, rest balanced
-  const topicQueue = [];
-  const nSan = Math.round(rem * 0.5);
-  for (let i = 0; i < nSan; i++) topicQueue.push('sanalliset');
-  const others = ['paassalasku', 'logiikka', 'uusi_saanto'];
-  for (let i = nSan; i < rem; i++) topicQueue.push(others[(i - nSan) % 3]);
-  const shuffledTopics = shuffle(topicQueue);
-
-  // Arc: 1-2 Lämmittely, middle Pelikunto, 1-2 Kolmosheitto
-  const nWarm = rem >= 5 ? 2 : rem >= 2 ? 1 : 0;
-  const nChal = rem >= 6 ? 2 : rem >= 3 ? 1 : 0;
-
-  shuffledTopics.forEach((topic, i) => {
-    const role = i < nWarm ? 'lammittely' : i >= rem - nChal ? 'kolmosheitto' : 'pelikunto';
-    const curT = state.skills[topic].tier;
-    const qTier = role === 'lammittely' ? Math.max(1, curT - 1) : role === 'kolmosheitto' ? Math.min(4, curT + 1) : curT;
-    const q = getQuestionFor(topic, qTier, used);
-    used.add(q.id);
-    items.push({ ...q, role, isMistake: false });
-  });
-
-  beginSession({ mode: 'practice', title: isOvertime ? 'Yliaika 🔥' : 'Päivän treeni', items });
+function isAppInstalled() {
+  return window.matchMedia('(display-mode: standalone)').matches
+    || window.navigator.standalone === true
+    || document.referrer.includes('android-app://');
 }
 
-function startTopicSession(topic, count = 5) {
-  const used = new Set();
-  const curT = state.skills[topic].tier;
-  const items = Array.from({ length: count }, (_, i) => {
-    const role = i === 0 ? 'lammittely' : i === count - 1 ? 'kolmosheitto' : 'pelikunto';
-    const qTier = role === 'lammittely' ? Math.max(1, curT - 1) : role === 'kolmosheitto' ? Math.min(4, curT + 1) : curT;
-    const q = getQuestionFor(topic, qTier, used);
-    used.add(q.id);
-    return { ...q, role, isMistake: false };
-  });
-  beginSession({ mode: 'practice', title: TOPICS[topic].full, items });
+function isIOS() {
+  return /iphone|ipad|ipod/i.test(window.navigator.userAgent);
 }
 
-function startMistakesSession(ahead = false) {
-  const list = ahead ? state.mistakes : getDueMistakes();
-  if (list.length === 0) { showToast('Ei uusintaheittoja jonossa! 🎉'); return; }
-  const items = shuffle(list).slice(0, 8).map(m => ({ ...m.q, role: 'uusinta', isMistake: true }));
-  beginSession({ mode: 'practice', title: 'Uusintaheitot 🔁', items });
+function updateInstallUI() {
+  const installed = isAppInstalled();
+  const hdrBtn = document.getElementById('btn-install-hdr');
+  const banner = document.getElementById('install-banner');
+  if (hdrBtn) hdrBtn.style.display = installed ? 'none' : 'inline-flex';
+  if (banner && installed) banner.remove();
 }
 
-function startExam(name, mins, count) {
-  const used = new Set();
-  const nSan = Math.round(count * 0.45), nPaa = Math.round(count * 0.25), nLog = Math.round(count * 0.15), nUus = count - nSan - nPaa - nLog;
-  const build = (topic, n) => Array.from({ length: n }, () => {
-    const t = Math.min(4, Math.max(1, state.skills[topic].tier + pick([-1, 0, 0, 1])));
-    const q = getQuestionFor(topic, t, used); used.add(q.id); return q;
-  });
-  const items = shuffle([...build('sanalliset', nSan), ...build('paassalasku', nPaa), ...build('logiikka', nLog), ...build('uusi_saanto', nUus)]);
-  beginSession({ mode: 'exam', title: name, items, totalSec: mins * 60, remSec: mins * 60, answers: {}, flagged: {} });
+function dismissInstallBanner() {
+  try { sessionStorage.setItem('mw_install_banner_dismissed', '1'); } catch (e) { /* ignore */ }
+  const banner = document.getElementById('install-banner');
+  if (banner) banner.remove();
 }
 
-function beginSession(cfg) {
-  clearInterval(examTimer);
-  session = { ...cfg, idx: 0, hintsShown: 0, answered: false, wrongOnce: false, xpEarned: 0, correctCount: 0 };
-  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  document.getElementById('view-session').classList.add('active');
-  document.getElementById('bottom-nav').classList.add('hidden');
-  document.getElementById('main-content').classList.add('session-active');
+function closeInstallModal() {
+  document.getElementById('install-modal-backdrop').classList.remove('open');
+}
 
-  if (session.mode === 'exam') {
-    examTimer = setInterval(() => {
-      if (!session || session.mode !== 'exam') return clearInterval(examTimer);
-      session.remSec--;
-      const el = document.getElementById('exam-timer');
-      if (el) {
-        el.textContent = `${String(Math.floor(session.remSec / 60)).padStart(2, '0')}:${String(session.remSec % 60).padStart(2, '0')}`;
-        if (session.remSec <= 180) el.classList.add('low');
-      }
-      if (session.remSec <= 0) { clearInterval(examTimer); finishExam(); }
-    }, 1000);
+async function triggerInstall() {
+  if (isAppInstalled()) {
+    updateInstallUI();
+    return;
   }
-  renderSession();
-}
-
-function renderSession() {
-  const q = session.items[session.idx];
-  const isExam = session.mode === 'exam';
-  const topic = TOPICS[q.topic];
-  const skTier = TIERS[state.skills[q.topic].tier];
-  const role = ROLES[q.role || 'pelikunto'];
-  const total = session.items.length;
-  const pct = Math.round(((session.idx + (session.answered ? 1 : 0)) / total) * 100);
-  const isOT = !isExam && getTodayCount() >= getTodayMode().target;
-
-  document.getElementById('view-session').innerHTML = `
-    <div class="session-top">
-      <button class="icon-btn" onclick="confirmExit()" aria-label="Sulje">✕</button>
-      <div style="flex:1; text-align:center;">
-        <div class="text-xs fw-700 text-muted">${session.title}</div>
-        <div class="fw-800" style="font-size:0.95rem;">Tehtävä ${session.idx + 1} / ${total}</div>
-      </div>
-      ${isExam
-        ? `<div class="timer-pill ${session.remSec <= 180 ? 'low' : ''}" id="exam-timer">${String(Math.floor(session.remSec / 60)).padStart(2, '0')}:${String(session.remSec % 60).padStart(2, '0')}</div>`
-        : (isOT ? `<span class="badge b-gold">1.5× XP</span>` : `<span style="width:36px;"></span>`)}
-    </div>
-
-    ${!isExam
-      ? `<div class="progress-track" style="height:6px; margin-bottom:12px;"><div class="progress-fill" style="width:${pct}%"></div></div>`
-      : `<div class="exam-pills">${session.items.map((eq, i) => `<button class="exam-pill ${i === session.idx ? 'current' : ''} ${session.answers[eq.id] ? 'answered' : ''} ${session.flagged[eq.id] ? 'flagged' : ''}" onclick="jumpExam(${i})">${i + 1}</button>`).join('')}</div>`}
-
-    <div class="card">
-      <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <div style="display:flex; gap:5px; flex-wrap:wrap;">
-          <span class="badge b-muted">${topic.icon} ${topic.name}</span>
-          <span class="badge ${skTier.badgeCls}">${skTier.icon} ${skTier.name}</span>
-          ${!isExam ? `<span class="badge ${role.cls}">${role.label}</span>` : ''}
-        </div>
-        ${isExam ? `<button class="btn btn-ghost btn-sm" style="width:auto; min-height:30px; padding:3px 9px; font-size:0.74rem; ${session.flagged[q.id] ? 'border-color:var(--gold); color:var(--gold);' : ''}" onclick="toggleFlag()">🚩 ${session.flagged[q.id] ? 'Merkitty' : 'Merkitse'}</button>` : ''}
-      </div>
-
-      <div class="paper-reminder">📝 Kynä & paperi esiin — ei laskinta</div>
-
-      <div class="question-text">${q.text}</div>
-      ${q.svg ? `<div class="svg-wrap">${q.svg}</div>` : ''}
-
-      <div class="answer-row">
-        <input type="text" inputmode="${q.topic === 'paassalasku' && q.tag === 'Murtoluvut' ? 'text' : 'decimal'}" autocomplete="off" class="answer-input" id="ans-input" placeholder="Vastaus..." value="${isExam ? (session.answers[q.id] || '') : ''}" ${!isExam && session.answered ? 'disabled' : ''} oninput="${isExam ? 'saveExamAns(this.value)' : ''}">
-        ${q.unit ? `<div class="answer-unit">${q.unit}</div>` : ''}
-      </div>
-
-      <div id="fb-area"></div>
-
-      ${!isExam ? `
-        ${q.hints.slice(0, session.hintsShown).map((h, i) => `<div class="hint-box"><div class="hint-label">Vihje ${i + 1} / ${q.hints.length}</div><div>${h}</div></div>`).join('')}
-        ${!session.answered ? `
-          <button class="btn btn-primary" onclick="submitPractice()">Tarkista vastaus</button>
-          <div class="btn-row" style="margin-top:9px;">
-            <button class="btn btn-sky btn-sm" ${session.hintsShown >= q.hints.length ? 'disabled' : ''} onclick="showHint()">💡 Vihje ${session.hintsShown}/${q.hints.length}</button>
-            <button class="btn btn-secondary btn-sm" onclick="askGemini()">✨ Kysy Geminiltä</button>
-          </div>
-          <button class="btn btn-ghost btn-sm" style="margin-top:8px;" onclick="skipPractice()">Ohita / Näytä ratkaisu</button>
-        ` : `
-          <button class="btn btn-success" onclick="nextPractice()">${session.idx + 1 < total ? 'Seuraava tehtävä →' : 'Katso yhteenveto 🏆'}</button>
-        `}
-      ` : `
-        <div class="btn-row" style="margin-top:8px;">
-          <button class="btn btn-secondary" ${session.idx === 0 ? 'disabled' : ''} onclick="jumpExam(${session.idx - 1})">← Edellinen</button>
-          ${session.idx + 1 < total
-            ? `<button class="btn btn-primary" onclick="jumpExam(${session.idx + 1})">Seuraava →</button>`
-            : `<button class="btn btn-success" onclick="confirmFinishExam()">Palauta koe ✓</button>`}
-        </div>
-        ${session.idx + 1 < total ? `<button class="btn btn-ghost btn-sm" style="margin-top:9px;" onclick="confirmFinishExam()">Palauta koe nyt</button>` : ''}
-      `}
-    </div>
-  `;
-  const inp = document.getElementById('ans-input');
-  if (inp && !isExam && !session.answered) inp.onkeydown = (e) => { if (e.key === 'Enter') submitPractice(); };
-}
-
-function showHint() {
-  const q = session.items[session.idx];
-  if (session.hintsShown < q.hints.length) {
-    const val = document.getElementById('ans-input')?.value || '';
-    session.hintsShown++;
-    renderSession();
-    const inp = document.getElementById('ans-input'); if (inp) inp.value = val;
-  }
-}
-
-function askGemini() {
-  const q = session.items[session.idx];
-  const prompt = `Olen 6.-luokkalainen ja harjoittelen PHYK:n matematiikkaluokan pääsykokeeseen (Matikka Welho -sovelluksessa). Älä kerro oikeaa vastausta, vaan anna vain yksi pieni vihje ja kysy minulta johdatteleva kysymys, jotta pääsen itse eteenpäin. Tehtävä:\n\n${q.text}`;
-  copyText(prompt);
-  showToast('Kopioitu leikepöydälle! ✨');
-}
-
-function submitPractice() {
-  const q = session.items[session.idx];
-  const raw = document.getElementById('ans-input')?.value || '';
-  if (!raw.trim()) { showToast('Kirjoita ensin vastaus!'); return; }
-
-  const ok = checkAnswer(raw, q.answer);
-  if (ok) {
-    session.answered = true;
-    session.correctCount++;
-    if (!q.id.startsWith('dyn_')) {
-      state.recentIds.push(q.id);
-      if (state.recentIds.length > 25) state.recentIds.shift();
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    if (outcome === 'accepted') {
+      updateInstallUI();
+      const banner = document.getElementById('install-banner');
+      if (banner) banner.remove();
+      const hdrBtn = document.getElementById('btn-install-hdr');
+      if (hdrBtn) hdrBtn.style.display = 'none';
+      showToast('🏀 Matikka Welho asennettu aloitusnäyttöön!');
     }
+    return;
+  }
 
-    const tierMsg = updateAdaptiveSkill(q.topic, true, session.hintsShown);
-    if (q.role === 'kolmosheitto') state.threePtSolved++;
-    let retryMsg = null;
-    if (q.isMistake) retryMsg = resolveMistake(q.text, session.hintsShown);
-
-    let xp = session.hintsShown === 0 ? 25 : session.hintsShown === 1 ? 18 : 12;
-    xp = Math.round(xp * (ROLES[q.role || 'pelikunto'].bonus));
-    const wasOT = getTodayCount() >= getTodayMode().target;
-    if (wasOT) { xp = Math.round(xp * 1.5); state.overtimeSolved++; }
-    state.xp += xp; session.xpEarned += xp;
-
-    recordDailyActivity();
-    checkBadges();
-    saveState(); updateHeader();
-    if (!tierMsg) playTone('correct');
-    else setTimeout(() => showToast(tierMsg), 200);
-
-    renderSession();
-    document.getElementById('ans-input').classList.add('correct');
-    document.getElementById('fb-area').innerHTML = `
-      <div class="feedback-box correct pop">
-        <div class="feedback-title">🏀 ${pick(['Sukka heilahti!', 'Kova suoritus!', 'Pallo pussiin!', 'Puhdas osuma!'])} +${xp} XP</div>
-        ${tierMsg ? `<div class="text-xs fw-700" style="color:var(--gold); margin-bottom:4px;">${tierMsg}</div>` : ''}
-        ${retryMsg ? `<div class="text-xs fw-700" style="color:var(--sky); margin-bottom:4px;">${retryMsg}</div>` : ''}
-        <div class="solution-box"><strong>Ratkaisu:</strong>\n${q.solution}</div>
-      </div>
+  const titleEl = document.getElementById('install-modal-title');
+  const contentEl = document.getElementById('install-modal-content');
+  if (isIOS()) {
+    titleEl.textContent = 'Asenna iPhoneen / iPadiin';
+    contentEl.innerHTML = `
+      <p>Safari ei tue suoraa asennusnappia, mutta saat sovelluksen aloitusnäyttöön näin:</p>
+      <ol class="install-steps">
+        <li><span class="install-step-num">1</span><span>Napauta alareunan <strong>Jaa</strong>-kuvaketta (neliö ja nuoli ylös).</span></li>
+        <li><span class="install-step-num">2</span><span>Vieritä alaspäin ja valitse <strong>"Lisää Koti-valikkoon"</strong>.</span></li>
+        <li><span class="install-step-num">3</span><span>Paina oikeasta yläkulmasta <strong>"Lisää"</strong>.</span></li>
+      </ol>
     `;
   } else {
-    session.wrongOnce = true;
-    addMistake(q);
-    saveState(); updateHeader();
-    playTone('wrong');
-    const inp = document.getElementById('ans-input');
-    inp.classList.add('wrong'); setTimeout(() => inp.classList.remove('wrong'), 550);
-    document.getElementById('fb-area').innerHTML = `
-      <div class="feedback-box wrong">
-        <div class="feedback-title">Ohi meni, ei haittaa!</div>
-        <div class="text-sm">Kokeile uudelleen tai nappaa vihje. (Lisätty Uusintaheittoihin.)</div>
-      </div>
+    titleEl.textContent = 'Asenna sovellukseksi';
+    contentEl.innerHTML = `
+      <p>Avaa osoite <strong>Chrome</strong>- tai <strong>Safari</strong>-selaimessa ja valitse selaimen valikosta <strong>"Asenna sovellus"</strong> tai <strong>"Lisää aloitusnäyttöön"</strong>.</p>
+      <p class="text-xs text-dim">Huom: Suoratoiminen asennus toimii julkaistusta GitHub Pages -osoitteesta, ei paikallisesta tiedostosta tai esikatseluikkunasta.</p>
     `;
   }
+  document.getElementById('install-modal-backdrop').classList.add('open');
 }
 
-function skipPractice() {
-  const q = session.items[session.idx];
-  session.answered = true;
-  addMistake(q);
-  const tierMsg = updateAdaptiveSkill(q.topic, false, 3);
-  saveState(); updateHeader();
-  if (tierMsg) setTimeout(() => showToast(tierMsg), 200);
-  renderSession();
-  document.getElementById('fb-area').innerHTML = `
-    <div class="feedback-box wrong">
-      <div class="feedback-title">Oikea vastaus: ${fmtFi(q.answer)} ${q.unit || ''}</div>
-      ${tierMsg ? `<div class="text-xs fw-700" style="color:var(--sky); margin-bottom:4px;">${tierMsg}</div>` : ''}
-      <div class="solution-box"><strong>Ratkaisu:</strong>\n${q.solution}</div>
-    </div>
-  `;
-}
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  updateInstallUI();
+});
 
-function nextPractice() {
-  if (session.idx + 1 < session.items.length) {
-    session.idx++; session.hintsShown = 0; session.answered = false; session.wrongOnce = false;
-    renderSession(); window.scrollTo({ top: 0, behavior: 'smooth' });
-  } else {
-    playTone('fanfare');
-    const tot = session.items.length, pct = Math.round((session.correctCount / tot) * 100);
-    document.getElementById('view-session').classList.remove('active');
-    const sum = document.getElementById('view-summary'); sum.classList.add('active');
-    sum.innerHTML = `
-      <div class="card card-hero" style="text-align:center; padding:26px 16px;">
-        <div style="font-size:3rem; margin-bottom:6px;">${pct >= 80 ? '🏆' : pct >= 50 ? '🏀' : '💪'}</div>
-        <h1>Treeni paketissa!</h1>
-        <p class="text-sm text-muted" style="margin-top:4px;">${session.title} suoritettu.</p>
-        <div class="grid-2" style="margin:18px 0;">
-          <div style="background:#0b1120; padding:12px; border-radius:12px; border:1px solid var(--border);">
-            <div class="fw-800" style="font-size:1.45rem; color:var(--green);">${session.correctCount}/${tot}</div>
-            <div class="text-xs text-muted">Oikein (${pct} %)</div>
-          </div>
-          <div style="background:#0b1120; padding:12px; border-radius:12px; border:1px solid var(--border);">
-            <div class="fw-800" style="font-size:1.45rem; color:var(--gold);">+${session.xpEarned}</div>
-            <div class="text-xs text-muted">Ansaittu XP</div>
-          </div>
-        </div>
-        <button class="btn btn-primary" onclick="switchTab('koti')">Takaisin etusivulle</button>
-      </div>
-    `;
-  }
-}
+window.addEventListener('appinstalled', () => {
+  deferredPrompt = null;
+  const hdrBtn = document.getElementById('btn-install-hdr');
+  const banner = document.getElementById('install-banner');
+  if (hdrBtn) hdrBtn.style.display = 'none';
+  if (banner) banner.remove();
+  showToast('🏀 Matikka Welho asennettu aloitusnäyttöön!');
+});
 
-function saveExamAns(v) {
-  const q = session.items[session.idx];
-  session.answers[q.id] = v;
-  const p = document.querySelectorAll('.exam-pill')[session.idx];
-  if (p) p.classList.toggle('answered', v.trim().length > 0);
-}
-function toggleFlag() { const q = session.items[session.idx]; session.flagged[q.id] = !session.flagged[q.id]; renderSession(); }
-function jumpExam(i) { if (i >= 0 && i < session.items.length) { session.idx = i; renderSession(); } }
-function confirmFinishExam() {
-  const ans = Object.values(session.answers).filter(v => String(v || '').trim()).length;
-  const left = session.items.length - ans;
-  openModal('Palauta koe?', left ? `Vielä ${left} vastaamatonta tehtävää. Palautetaanko silti?` : 'Kaikkiin vastattu! Palautetaanko koe?', 'Palauta koe', finishExam);
-}
-function finishExam() {
-  clearInterval(examTimer);
-  const timeSec = Math.max(0, session.totalSec - session.remSec);
-  let score = 0;
-  const res = session.items.map(q => {
-    const raw = session.answers[q.id] || '';
-    const ok = checkAnswer(raw, q.answer);
-    state.skills[q.topic].total++;
-    if (ok) { score++; state.skills[q.topic].correct++; }
-    else addMistake(q);
-    return { q, raw, ok };
-  });
-  const tot = session.items.length, pct = Math.round((score / tot) * 100), xp = score * 20 + 50;
-  state.xp += xp;
-  state.examHistory.push({ date: getLocalDateStr(), name: session.title, score, tot, pct, timeSec });
-  recordDailyActivity(); checkBadges(); saveState(); updateHeader(); playTone('fanfare');
-
-  document.getElementById('view-session').classList.remove('active');
-  const sum = document.getElementById('view-summary'); sum.classList.add('active');
-  sum.innerHTML = `
-    <div class="card card-hero" style="text-align:center;">
-      <div class="badge b-orange" style="margin-bottom:6px;">${session.title}</div>
-      <h1>${score} / ${tot} (${pct} %)</h1>
-      <p class="text-sm text-muted">Aika: ${Math.floor(timeSec / 60)} min ${timeSec % 60} s • +${xp} XP</p>
-      <p class="text-xs text-muted">Väärät tehtävät lisättiin Uusintaheittoihin.</p>
-    </div>
-    <div class="section-title"><h2>Tehtävien tarkistus</h2></div>
-    ${res.map((r, i) => `
-      <details class="acc">
-        <summary><span>${r.ok ? '✅' : '❌'} ${i + 1}. ${r.q.tag}</span><span class="text-xs text-muted">${r.raw || '–'} → ${fmtFi(r.q.answer)} ${r.q.unit || ''}</span></summary>
-        <div class="text-sm" style="margin-top:8px; white-space:pre-line;">${r.q.text}</div>
-        <div class="solution-box"><strong>Ratkaisu:</strong>\n${r.q.solution}</div>
-      </details>
-    `).join('')}
-    <button class="btn btn-primary" style="margin-top:10px;" onclick="switchTab('koti')">Takaisin etusivulle</button>
-  `;
-  window.scrollTo({ top: 0, behavior: 'instant' });
-}
-
-function confirmExit() {
-  openModal('Lopeta harjoitus?', session.mode === 'exam' ? 'Keskeneräistä koetta ei tallenneta.' : 'Jo ratkaistut tehtävät ja XP on tallennettu.', 'Lopeta', () => {
-    clearInterval(examTimer); session = null; switchTab('koti');
-  });
-}
+try {
+  window.matchMedia('(display-mode: standalone)').addEventListener('change', updateInstallUI);
+} catch (e) { /* ignore */ }
 
 window.onload = function () {
   checkStreakOnLoad();
   updateHeader();
   renderKoti();
+  updateInstallUI();
+  if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
 };
 </script>
 </body>
 </html>
-```
