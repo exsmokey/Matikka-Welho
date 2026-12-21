@@ -1,0 +1,1964 @@
+```html
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0b1120">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Matikka Welho">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f97316' stroke='%230b1120' stroke-width='4'/%3E%3Cpath d='M2 32h60M32 2v60M11 11c12 12 12 30 0 42M53 11c-12 12-12 30 0 42' fill='none' stroke='%230b1120' stroke-width='3.5'/%3E%3C/svg%3E">
+  <title>Matikka Welho – Tie PHYK:hon 2027</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & RESET (Dark Arena Theme — 100% Offline)
+       ========================================================================== */
+    :root {
+      --bg: #0b1120;
+      --bg-2: #111827;
+      --card: #131c31;
+      --card-2: #1e293b;
+      --card-hover: #1a2642;
+      --border: #24324d;
+      --border-light: #33466b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+
+      --orange: #f97316;
+      --orange-dark: #ea580c;
+      --orange-soft: rgba(249, 115, 22, 0.16);
+      --gold: #fbbf24;
+      --gold-soft: rgba(251, 191, 36, 0.16);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.16);
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.16);
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.16);
+      --violet: #a78bfa;
+      --violet-soft: rgba(167, 139, 250, 0.16);
+
+      --r-sm: 10px;
+      --r-md: 14px;
+      --r-lg: 18px;
+      --nav-h: 68px;
+      --hdr-h: 58px;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0; padding: 0;
+      background: #060a14;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      min-height: 100%;
+      overscroll-behavior-y: none;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 540px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% -8%, rgba(249, 115, 22, 0.14), transparent 52%),
+        radial-gradient(circle at 92% 85%, rgba(56, 189, 248, 0.07), transparent 45%);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.75);
+    }
+
+    /* ==========================================================================
+       2. HEADER & BOTTOM NAV
+       ========================================================================== */
+    .top-header {
+      position: sticky; top: 0; z-index: 40;
+      height: var(--hdr-h);
+      background: rgba(11, 17, 32, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 14px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 1rem; letter-spacing: -0.02em; }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--orange), #c2410c);
+      display: flex; align-items: center; justify-content: center; font-size: 1.15rem;
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.35);
+    }
+    .brand-sub { display: block; font-size: 0.68rem; font-weight: 600; color: var(--text-muted); line-height: 1; margin-top: 2px; }
+
+    .header-actions { display: flex; align-items: center; gap: 7px; }
+    .pill-stat {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: var(--card); border: 1px solid var(--border);
+      padding: 5px 9px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+    }
+    .pill-stat.streak { color: var(--gold); border-color: rgba(251, 191, 36, 0.35); }
+    .pill-stat.xp { color: var(--sky); border-color: rgba(56, 189, 248, 0.35); }
+
+    .icon-btn {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--card); border: 1px solid var(--border); color: var(--text-muted);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 1.05rem; transition: background 0.15s, color 0.15s;
+    }
+    .icon-btn:hover { background: var(--card-hover); color: var(--text); }
+
+    .main-content { flex: 1; padding: 15px 14px calc(var(--nav-h) + 26px); overflow-x: hidden; }
+    .main-content.session-active { padding-bottom: 28px; }
+
+    .view { display: none; animation: fadeIn 0.2s ease-out; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pop { 0% { transform: scale(0.95); } 50% { transform: scale(1.03); } 100% { transform: scale(1); } }
+    .pop { animation: pop 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 540px; height: var(--nav-h);
+      background: rgba(11, 17, 32, 0.95);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      z-index: 50; padding-bottom: env(safe-area-inset-bottom, 0);
+    }
+    .bottom-nav.hidden { display: none; }
+    .nav-item {
+      background: transparent; border: none; color: var(--text-dim);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      cursor: pointer; font-family: inherit; font-size: 0.68rem; font-weight: 700; padding: 6px 2px;
+      position: relative;
+    }
+    .nav-item .nav-icon { font-size: 1.22rem; line-height: 1; }
+    .nav-item.active { color: var(--orange); }
+    .nav-dot {
+      position: absolute; top: 7px; right: 24%;
+      width: 8px; height: 8px; border-radius: 50%; background: var(--rose);
+      border: 1.5px solid var(--bg);
+    }
+
+    /* ==========================================================================
+       3. TYPOGRAPHY, CARDS & BADGES
+       ========================================================================== */
+    h1, h2, h3, h4 { margin: 0; line-height: 1.25; }
+    h1 { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em; }
+    h2 { font-size: 1.08rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 10px; }
+    h3 { font-size: 0.95rem; font-weight: 700; }
+    p { margin: 0 0 10px; } p:last-child { margin-bottom: 0; }
+
+    .text-muted { color: var(--text-muted); }
+    .text-dim { color: var(--text-dim); }
+    .text-sm { font-size: 0.875rem; }
+    .text-xs { font-size: 0.76rem; }
+    .fw-700 { font-weight: 700; }
+    .fw-800 { font-weight: 800; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--r-lg); padding: 15px; margin-bottom: 13px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+    }
+    .card-hero {
+      background: linear-gradient(145deg, #17233d 0%, #10192d 100%);
+      border-color: rgba(249, 115, 22, 0.38); position: relative; overflow: hidden;
+    }
+    .card-hero::after {
+      content: "🏀"; position: absolute; right: -14px; top: -14px;
+      font-size: 5.5rem; opacity: 0.05; pointer-events: none;
+    }
+    .card-overtime {
+      background: linear-gradient(145deg, rgba(251, 191, 36, 0.16) 0%, #131c31 100%);
+      border-color: rgba(251, 191, 36, 0.55);
+    }
+    .card-info { background: rgba(56, 189, 248, 0.08); border-color: rgba(56, 189, 248, 0.3); }
+
+    .section-title { display: flex; align-items: center; justify-content: space-between; margin: 16px 0 9px; }
+    .section-title h2 { margin: 0; font-size: 1rem; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.01em; white-space: nowrap;
+    }
+    .b-orange { background: var(--orange-soft); color: var(--orange); border: 1px solid rgba(249, 115, 22, 0.32); }
+    .b-green { background: var(--green-soft); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.32); }
+    .b-gold { background: var(--gold-soft); color: var(--gold); border: 1px solid rgba(251, 191, 36, 0.35); }
+    .b-sky { background: var(--sky-soft); color: var(--sky); border: 1px solid rgba(56, 189, 248, 0.32); }
+    .b-rose { background: var(--rose-soft); color: var(--rose); border: 1px solid rgba(244, 63, 94, 0.32); }
+    .b-violet { background: var(--violet-soft); color: var(--violet); border: 1px solid rgba(167, 139, 250, 0.32); }
+    .b-muted { background: rgba(148, 163, 184, 0.12); color: var(--text-muted); border: 1px solid var(--border); }
+
+    /* ==========================================================================
+       4. BUTTONS, INPUTS & PROGRESS
+       ========================================================================== */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      width: 100%; min-height: 48px; padding: 11px 16px; border-radius: var(--r-md);
+      font-family: inherit; font-size: 0.96rem; font-weight: 700; border: none; cursor: pointer;
+      color: var(--text); text-decoration: none;
+      transition: transform 0.1s, filter 0.15s, background 0.15s;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: linear-gradient(135deg, var(--orange), var(--orange-dark)); color: #fff; box-shadow: 0 6px 18px rgba(249, 115, 22, 0.35); }
+    .btn-overtime { background: linear-gradient(135deg, var(--gold), #d97706); color: #0b1120; box-shadow: 0 6px 18px rgba(251, 191, 36, 0.35); }
+    .btn-success { background: linear-gradient(135deg, var(--green), #059669); color: #fff; box-shadow: 0 6px 18px rgba(16, 185, 129, 0.3); }
+    .btn-secondary { background: var(--card-2); border: 1px solid var(--border-light); color: var(--text); }
+    .btn-sky { background: var(--sky-soft); border: 1px solid rgba(56, 189, 248, 0.4); color: var(--sky); }
+    .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--text-muted); }
+    .btn-danger { background: var(--rose-soft); border: 1px solid rgba(244, 63, 94, 0.4); color: var(--rose); }
+    .btn-sm { min-height: 40px; padding: 8px 12px; font-size: 0.84rem; border-radius: var(--r-sm); }
+    .btn-row { display: flex; gap: 9px; }
+    .btn-row > * { flex: 1; }
+
+    .progress-track {
+      width: 100%; height: 9px; background: #0b1120; border: 1px solid var(--border);
+      border-radius: 999px; overflow: hidden; position: relative;
+    }
+    .progress-fill {
+      height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, var(--orange), var(--gold));
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 70-80% Target Zone Meter */
+    .vire-track {
+      width: 100%; height: 14px; background: #0b1120; border: 1px solid var(--border);
+      border-radius: 999px; position: relative; overflow: visible; margin: 6px 0 4px;
+    }
+    .vire-zone {
+      position: absolute; left: 70%; width: 10%; top: 0; bottom: 0;
+      background: rgba(16, 185, 129, 0.38); border-left: 1.5px solid var(--green); border-right: 1.5px solid var(--green);
+    }
+    .vire-fill {
+      height: 100%; border-radius: 999px; opacity: 0.85;
+      transition: width 0.4s ease;
+    }
+    .vire-marker {
+      position: absolute; top: -3px; width: 4px; height: 20px; border-radius: 2px;
+      background: #fff; transform: translateX(-50%); box-shadow: 0 0 6px rgba(0,0,0,0.8);
+    }
+
+    /* ==========================================================================
+       5. GRIDS, MODE TOGGLE & LIST BUTTONS
+       ========================================================================== */
+    .mode-toggle {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      background: #0b1120; padding: 4px; border-radius: var(--r-md);
+      border: 1px solid var(--border); margin: 11px 0;
+    }
+    .mode-btn {
+      background: transparent; border: none; color: var(--text-muted);
+      padding: 7px 4px; border-radius: 10px; font-size: 0.76rem; font-weight: 700;
+      cursor: pointer; line-height: 1.2; text-align: center;
+    }
+    .mode-btn.active { background: var(--card-2); color: var(--text); border: 1px solid var(--border-light); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+
+    .skill-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--r-md);
+      padding: 12px; text-align: left; cursor: pointer; color: var(--text);
+      display: flex; flex-direction: column; gap: 6px;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+    .skill-card:hover { background: var(--card-hover); border-color: var(--border-light); }
+    .skill-card:active { transform: scale(0.98); }
+
+    .list-btn {
+      width: 100%; background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--r-md); padding: 13px; margin-bottom: 10px;
+      display: flex; align-items: center; gap: 12px; text-align: left; color: var(--text);
+      cursor: pointer; transition: background 0.15s, border-color 0.15s;
+    }
+    .list-btn:hover { background: var(--card-hover); border-color: var(--border-light); }
+    .list-btn-icon {
+      width: 44px; height: 44px; border-radius: 12px; background: #0b1120;
+      border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; flex-shrink: 0;
+    }
+    .list-btn-body { flex: 1; min-width: 0; }
+    .list-btn-title { font-weight: 700; font-size: 0.94rem; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .list-btn-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+    .list-btn-arrow { color: var(--text-dim); font-size: 1.15rem; font-weight: 700; }
+
+    .milestones-ribbon {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .milestones-ribbon::-webkit-scrollbar { display: none; }
+    .ms-chip {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--r-sm);
+      padding: 7px 10px; flex-shrink: 0; font-size: 0.74rem; line-height: 1.25;
+    }
+    .ms-chip strong { color: var(--gold); display: block; font-size: 0.78rem; }
+
+    /* ==========================================================================
+       6. SESSION / QUESTION VIEW
+       ========================================================================== */
+    .session-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+
+    .paper-reminder {
+      display: flex; align-items: center; gap: 6px;
+      background: rgba(251, 191, 36, 0.1); border: 1px dashed rgba(251, 191, 36, 0.45);
+      color: #fde68a; padding: 6px 10px; border-radius: var(--r-sm);
+      font-size: 0.76rem; font-weight: 600; margin-bottom: 12px;
+    }
+
+    .question-text {
+      font-size: 1.08rem; font-weight: 600; line-height: 1.55; color: #f8fafc;
+      margin: 8px 0 14px; white-space: pre-line;
+    }
+
+    .svg-wrap {
+      background: #0b1120; border: 1px solid var(--border); border-radius: var(--r-md);
+      padding: 10px; margin-bottom: 14px; display: flex; justify-content: center;
+    }
+    .svg-wrap svg { max-width: 100%; height: auto; }
+
+    .answer-row { display: flex; align-items: center; gap: 10px; margin-bottom: 13px; }
+    .answer-input {
+      flex: 1; height: 54px; min-width: 0;
+      background: #0b1120; border: 2px solid var(--border-light); border-radius: var(--r-md);
+      color: #fff; font-size: 1.25rem; font-weight: 700; padding: 0 14px;
+      font-family: inherit; outline: none;
+    }
+    .answer-input:focus { border-color: var(--orange); }
+    .answer-input.correct { border-color: var(--green); background: rgba(16, 185, 129, 0.08); }
+    .answer-input.wrong { border-color: var(--rose); background: rgba(244, 63, 94, 0.08); }
+    .answer-unit { font-size: 1rem; font-weight: 700; color: var(--text-muted); min-width: 38px; }
+
+    .hint-box {
+      background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: var(--r-md); padding: 11px 13px; margin-bottom: 9px; font-size: 0.88rem;
+      animation: fadeIn 0.2s ease-out;
+    }
+    .hint-label { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; color: var(--sky); margin-bottom: 3px; }
+
+    .feedback-box { border-radius: var(--r-md); padding: 13px; margin: 12px 0; animation: fadeIn 0.2s ease-out; }
+    .feedback-box.correct { background: var(--green-soft); border: 1px solid rgba(16, 185, 129, 0.45); }
+    .feedback-box.wrong { background: var(--rose-soft); border: 1px solid rgba(244, 63, 94, 0.45); }
+    .feedback-title { font-weight: 800; font-size: 1.02rem; margin-bottom: 5px; }
+    .feedback-box.correct .feedback-title { color: #6ee7b7; }
+    .feedback-box.wrong .feedback-title { color: #fda4af; }
+
+    .solution-box {
+      background: #0b1120; border: 1px solid var(--border); border-radius: var(--r-sm);
+      padding: 11px; margin-top: 9px; font-size: 0.86rem; line-height: 1.5; white-space: pre-line;
+    }
+
+    .exam-pills { display: flex; gap: 6px; overflow-x: auto; padding: 3px 0 9px; margin-bottom: 8px; scrollbar-width: none; }
+    .exam-pills::-webkit-scrollbar { display: none; }
+    .exam-pill {
+      min-width: 36px; height: 36px; border-radius: 9px; background: var(--card);
+      border: 1px solid var(--border); color: var(--text-muted); font-weight: 700; font-size: 0.82rem;
+      cursor: pointer; flex-shrink: 0; position: relative;
+    }
+    .exam-pill.current { border-color: var(--orange); color: #fff; background: var(--orange-soft); }
+    .exam-pill.answered { background: rgba(16, 185, 129, 0.2); border-color: rgba(16, 185, 129, 0.5); color: #a7f3d0; }
+    .exam-pill.flagged::after {
+      content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold);
+      position: absolute; top: -2px; right: -2px;
+    }
+    .timer-pill {
+      font-variant-numeric: tabular-nums; font-weight: 800; font-size: 0.92rem;
+      padding: 6px 11px; border-radius: 999px; background: var(--card); border: 1px solid var(--border-light);
+    }
+    .timer-pill.low { color: var(--rose); border-color: var(--rose); background: var(--rose-soft); }
+
+    /* ==========================================================================
+       7. ROADMAP, PLAYBOOK, BADGES, MODALS & TOAST
+       ========================================================================== */
+    .week-card { border-left: 4px solid var(--border-light); }
+    .week-card.current { border-left-color: var(--orange); background: linear-gradient(90deg, rgba(249,115,22,0.08), var(--card)); }
+    .week-card.taper { border-left-color: var(--sky); }
+    .week-card.done { border-left-color: var(--green); opacity: 0.85; }
+    .ms-row { display: flex; gap: 10px; padding: 7px 0; border-top: 1px solid rgba(36, 50, 77, 0.7); font-size: 0.84rem; }
+    .ms-date { font-weight: 800; color: var(--gold); min-width: 66px; font-size: 0.78rem; }
+
+    .pb-step { display: flex; gap: 11px; margin-bottom: 11px; }
+    .pb-letter {
+      width: 34px; height: 34px; border-radius: 9px; background: var(--orange-soft);
+      border: 1px solid rgba(249, 115, 22, 0.4); color: var(--orange);
+      font-weight: 900; font-size: 1.05rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .formula-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .formula-box { background: #0b1120; border: 1px solid var(--border); border-radius: var(--r-sm); padding: 9px; font-size: 0.78rem; }
+    .formula-box strong { color: var(--sky); display: block; margin-bottom: 2px; }
+
+    .badges-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .badge-tile {
+      background: #0b1120; border: 1px solid var(--border); border-radius: var(--r-md);
+      padding: 11px 7px; text-align: center; opacity: 0.4; filter: grayscale(0.85);
+    }
+    .badge-tile.unlocked {
+      opacity: 1; filter: none; border-color: rgba(251, 191, 36, 0.5);
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.12), #0b1120);
+    }
+    .badge-tile-icon { font-size: 1.6rem; margin-bottom: 3px; }
+    .badge-tile-name { font-size: 0.7rem; font-weight: 700; line-height: 1.2; }
+    .badge-tile-desc { font-size: 0.62rem; color: var(--text-muted); margin-top: 2px; line-height: 1.15; }
+
+    details.acc { background: #0b1120; border: 1px solid var(--border); border-radius: var(--r-md); padding: 10px 12px; margin-bottom: 8px; }
+    details.acc summary { cursor: pointer; font-weight: 700; font-size: 0.88rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    details.acc summary::-webkit-details-marker { display: none; }
+
+    .toast {
+      position: fixed; bottom: calc(var(--nav-h) + 14px); left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1e293b; border: 1px solid var(--gold); color: #fff;
+      padding: 11px 17px; border-radius: 14px; font-size: 0.86rem; font-weight: 700;
+      box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: all 0.25s;
+      z-index: 100; max-width: 92vw; text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.74); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 18px; z-index: 120;
+    }
+    .modal-backdrop.open { display: flex; animation: fadeIn 0.15s ease-out; }
+    .modal-box {
+      width: 100%; max-width: 380px; background: var(--card); border: 1px solid var(--border-light);
+      border-radius: var(--r-lg); padding: 18px; box-shadow: var(--shadow);
+    }
+    .modal-box h3 { font-size: 1.08rem; margin-bottom: 7px; }
+    .modal-box p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px; }
+
+    select.tier-select {
+      background: #0b1120; color: var(--text); border: 1px solid var(--border-light);
+      border-radius: 8px; padding: 6px 8px; font-size: 16px; font-weight: 600; font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="top-header">
+    <div class="brand">
+      <div class="brand-icon">🏀</div>
+      <div>Matikka Welho<span class="brand-sub">Tie PHYK:hon 2027</span></div>
+    </div>
+    <div class="header-actions">
+      <div class="pill-stat streak" title="Päiväputki">🔥 <span id="hdr-streak">0</span></div>
+      <div class="pill-stat xp" title="Kokemuspisteet">⚡ <span id="hdr-xp">0</span></div>
+      <button class="icon-btn" id="btn-sound" aria-label="Äänet">🔊</button>
+    </div>
+  </header>
+
+  <main class="main-content" id="main-content">
+    <section class="view active" id="view-koti"></section>
+    <section class="view" id="view-treeni"></section>
+    <section class="view" id="view-ohjelma"></section>
+    <section class="view" id="view-pelikirja"></section>
+    <section class="view" id="view-tilastot"></section>
+    <section class="view" id="view-session"></section>
+    <section class="view" id="view-summary"></section>
+  </main>
+
+  <nav class="bottom-nav" id="bottom-nav">
+    <button class="nav-item active" data-tab="koti"><span class="nav-icon">🏠</span>Koti</button>
+    <button class="nav-item" data-tab="treeni"><span class="nav-icon">🏀</span>Treeni<span class="nav-dot" id="nav-due-dot" style="display:none;"></span></button>
+    <button class="nav-item" data-tab="ohjelma"><span class="nav-icon">📅</span>Ohjelma</button>
+    <button class="nav-item" data-tab="pelikirja"><span class="nav-icon">📘</span>Pelikirja</button>
+    <button class="nav-item" data-tab="tilastot"><span class="nav-icon">📊</span>Tilastot</button>
+  </nav>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="modal-backdrop" id="modal-backdrop">
+  <div class="modal-box">
+    <h3 id="modal-title">Vahvista</h3>
+    <p id="modal-body"></p>
+    <div class="btn-row">
+      <button class="btn btn-secondary btn-sm" id="modal-cancel">Peruuta</button>
+      <button class="btn btn-primary btn-sm" id="modal-confirm">Vahvista</button>
+    </div>
+  </div>
+</div>
+<input type="file" id="import-file" accept=".json,application/json" style="display:none;">
+
+<script>
+/* ============================================================================
+   1. CONSTANTS, TIERS, RANKS & DATES
+   ============================================================================ */
+const STORAGE_KEY = 'matikka_welho_v2';
+const EXAM_ISO = '2027-02-03T08:00:00';
+
+const TOPICS = {
+  sanalliset: { id: 'sanalliset', name: 'Sanalliset', full: 'Sanalliset tehtävät', icon: '📋', defaultTier: 1, defaultClean: 1 },
+  paassalasku: { id: 'paassalasku', name: 'Päässälasku', full: 'Päässälasku', icon: '🎯', defaultTier: 2, defaultClean: 0 },
+  logiikka: { id: 'logiikka', name: 'Logiikka', full: 'Logiikka & geometria', icon: '🧩', defaultTier: 2, defaultClean: 0 },
+  uusi_saanto: { id: 'uusi_saanto', name: 'Uusi sääntö', full: 'Uusi sääntö', icon: '✨', defaultTier: 1, defaultClean: 0 }
+};
+
+const TIERS = {
+  1: { level: 1, name: 'Lämmittely', color: '#38bdf8', badgeCls: 'b-sky', icon: '🏀', needClean: 2 },
+  2: { level: 2, name: 'Pelikunto', color: '#10b981', badgeCls: 'b-green', icon: '⚡', needClean: 2 },
+  3: { level: 3, name: 'Kuumakäsi', color: '#f97316', badgeCls: 'b-orange', icon: '🔥', needClean: 3 },
+  4: { level: 4, name: 'PHYK-taso', color: '#fbbf24', badgeCls: 'b-gold', icon: '🏆', needClean: 0 }
+};
+
+const ROLES = {
+  lammittely: { label: 'Lämmittely', icon: '🏀', cls: 'b-sky', bonus: 1 },
+  pelikunto: { label: 'Pelikunto', icon: '⚡', cls: 'b-green', bonus: 1 },
+  kolmosheitto: { label: 'Kolmosheitto +50% XP', icon: '🔥', cls: 'b-orange', bonus: 1.5 },
+  uusinta: { label: 'Uusintaheitto', icon: '🔁', cls: 'b-rose', bonus: 1.25 }
+};
+
+const RANKS = [
+  { xp: 0, title: 'Tulokas', icon: '👟' },
+  { xp: 200, title: 'Vaihtopelaaja', icon: '🎽' },
+  { xp: 450, title: 'Aloitusviisikko', icon: '🏀' },
+  { xp: 850, title: 'Joukkueen tähti', icon: '⭐' },
+  { xp: 1400, title: 'Kapteeni', icon: '©️' },
+  { xp: 2100, title: 'All-Star', icon: '🔥' },
+  { xp: 3000, title: 'PHYK-valmis', icon: '🏆' }
+];
+
+const BADGES = [
+  { id: 'first_basket', icon: '🏀', name: 'Ensimmäinen kori', desc: '1 tehtävä oikein' },
+  { id: 'streak_3', icon: '🔥', name: '3 päivän putki', desc: 'Treenaa 3 pv peräkkäin' },
+  { id: 'streak_7', icon: '💥', name: '7 päivän putki', desc: 'Treenaa 7 pv peräkkäin' },
+  { id: 'overtime', icon: '⚡', name: 'Yliaikasankari', desc: '5 tehtävää yliajalla' },
+  { id: 'word_tamer', icon: '📋', name: 'Sanallisten taltuttaja', desc: '15 sanallista oikein' },
+  { id: 'retry_win', icon: '🔁', name: 'Uusintaheitto sisään', desc: 'Hallitse 1 uusintaheitto' },
+  { id: 'hot_hand', icon: '🔥', name: 'Kuumakäsi', desc: 'Nouse tasolle 3 missä tahansa' },
+  { id: 'phyk_tier', icon: '🏆', name: 'PHYK-taso', desc: 'Saavuta taso 4 missä tahansa' },
+  { id: 'pikamatsi', icon: '⏱️', name: 'Pikamatsi pelattu', desc: 'Suorita harjoituskoe' },
+  { id: 'mental_machine', icon: '🎯', name: 'Päässälaskukone', desc: '25 päässälaskua oikein' },
+  { id: 'three_pt', icon: '👌', name: 'Kolmosen erikoismies', desc: '3 kolmosheittoa oikein' },
+  { id: 'new_rule', icon: '✨', name: 'Nopea oppija', desc: '10 uutta sääntöä oikein' }
+];
+
+const DAY_MODES = {
+  kevyt: { id: 'kevyt', label: 'Kevyt', target: 5, time: '~10 min' },
+  koulu: { id: 'koulu', label: 'Koulu', target: 7, time: '10–15 min' },
+  vapaa: { id: 'vapaa', label: 'Vapaa', target: 10, time: '15–20 min' }
+};
+
+const LIGHT_DATES = new Set([
+  '2026-12-24', '2026-12-25', '2026-12-26', '2026-12-31', '2027-01-01',
+  '2027-01-26', '2027-01-27', '2027-01-28', '2027-01-29', '2027-02-02'
+]);
+
+function getLocalDateStr(d = new Date()) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+function addDays(dateStr, n) {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const dt = new Date(y, m - 1, d + n);
+  return getLocalDateStr(dt);
+}
+function daysBetween(a, b) {
+  const [y1, m1, d1] = a.split('-').map(Number);
+  const [y2, m2, d2] = b.split('-').map(Number);
+  return Math.round((new Date(y2, m2 - 1, d2) - new Date(y1, m1 - 1, d1)) / 86400000);
+}
+function getAutoDayMode(dateStr) {
+  if (LIGHT_DATES.has(dateStr)) return 'kevyt';
+  if (dateStr >= '2026-12-21' && dateStr <= '2027-01-06') return 'vapaa';
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const dow = new Date(y, m - 1, d).getDay();
+  return (dow === 0 || dow === 6) ? 'vapaa' : 'koulu';
+}
+function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function fmtFi(n) { return String(n).replace('.', ','); }
+function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
+
+/* ============================================================================
+   2. INLINE SVGs FOR GEOMETRY & LOGIC
+   ============================================================================ */
+function svgRect(w, h, unit = 'm') {
+  return `<svg width="240" height="120" viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg">
+    <rect x="36" y="26" width="160" height="68" rx="3" fill="#17233d" stroke="#38bdf8" stroke-width="2.5"/>
+    <text x="116" y="18" fill="#f8fafc" font-size="13" font-weight="700" text-anchor="middle">${w} ${unit}</text>
+    <text x="204" y="64" fill="#f8fafc" font-size="13" font-weight="700">${h} ${unit}</text>
+  </svg>`;
+}
+const SVGS = {
+  lShape: `<svg width="240" height="140" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="40,20 110,20 110,65 190,65 190,115 40,115" fill="#17233d" stroke="#f97316" stroke-width="2.5"/>
+    <text x="75" y="14" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">4 m</text>
+    <text x="32" y="72" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="end">6 m</text>
+    <text x="115" y="132" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">10 m</text>
+    <text x="198" y="94" fill="#f8fafc" font-size="12" font-weight="700">3 m</text>
+  </svg>`,
+  grid: `<svg width="210" height="120" viewBox="0 0 210 120" xmlns="http://www.w3.org/2000/svg">
+    <g fill="#10b981" fill-opacity="0.35" stroke="#10b981" stroke-width="2">
+      <rect x="30" y="20" width="35" height="35"/><rect x="65" y="20" width="35" height="35"/><rect x="100" y="20" width="35" height="35"/>
+      <rect x="30" y="55" width="35" height="35"/><rect x="100" y="55" width="35" height="35"/>
+    </g>
+    <text x="105" y="110" fill="#94a3b8" font-size="11" font-weight="600" text-anchor="middle">1 ruutu = 1 cm × 1 cm</text>
+  </svg>`,
+  triangle: `<svg width="210" height="125" viewBox="0 0 210 125" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="105,16 36,108 174,108" fill="#17233d" stroke="#38bdf8" stroke-width="2.5"/>
+    <text x="105" y="45" fill="#fbbf24" font-size="13" font-weight="800" text-anchor="middle">50°</text>
+    <text x="64" y="100" fill="#f8fafc" font-size="13" font-weight="800" text-anchor="middle">?</text>
+    <text x="146" y="100" fill="#f8fafc" font-size="13" font-weight="800" text-anchor="middle">?</text>
+    <line x1="65" y1="60" x2="76" y2="67" stroke="#f97316" stroke-width="2.5"/>
+    <line x1="145" y1="60" x2="134" y2="67" stroke="#f97316" stroke-width="2.5"/>
+  </svg>`,
+  clock: `<svg width="150" height="150" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="75" cy="75" r="62" fill="#17233d" stroke="#33466b" stroke-width="4"/>
+    <text x="75" y="28" fill="#94a3b8" font-size="12" font-weight="700" text-anchor="middle">12</text>
+    <text x="124" y="79" fill="#94a3b8" font-size="12" font-weight="700" text-anchor="middle">3</text>
+    <text x="75" y="129" fill="#94a3b8" font-size="12" font-weight="700" text-anchor="middle">6</text>
+    <text x="26" y="79" fill="#94a3b8" font-size="12" font-weight="700" text-anchor="middle">9</text>
+    <line x1="75" y1="75" x2="75" y2="34" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="75" y1="75" x2="108" y2="94" stroke="#f97316" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="75" cy="75" r="4" fill="#fbbf24"/>
+  </svg>`,
+  scale: `<svg width="240" height="110" viewBox="0 0 240 110" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="120,62 104,95 136,95" fill="#33466b"/>
+    <line x1="34" y1="62" x2="206" y2="62" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="52" cy="48" r="11" fill="#f97316"/><circle cx="76" cy="48" r="11" fill="#f97316"/>
+    <rect x="148" y="38" width="22" height="21" rx="3" fill="#38bdf8"/>
+    <text x="159" y="53" fill="#0b1120" font-size="10" font-weight="800" text-anchor="middle">5</text>
+    <rect x="174" y="38" width="22" height="21" rx="3" fill="#38bdf8"/>
+    <text x="185" y="53" fill="#0b1120" font-size="10" font-weight="800" text-anchor="middle">7</text>
+  </svg>`,
+  venn: `<svg width="240" height="125" viewBox="0 0 240 125" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="92" cy="65" r="44" fill="rgba(249,115,22,0.22)" stroke="#f97316" stroke-width="2"/>
+    <circle cx="148" cy="65" r="44" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="2"/>
+    <text x="68" y="69" fill="#f8fafc" font-size="13" font-weight="800" text-anchor="middle">Koris</text>
+    <text x="172" y="69" fill="#f8fafc" font-size="13" font-weight="800" text-anchor="middle">Futis</text>
+    <text x="120" y="69" fill="#fbbf24" font-size="14" font-weight="900" text-anchor="middle">?</text>
+  </svg>`
+};
+
+/* ============================================================================
+   3. STATIC QUESTION BANK (20 Sanalliset + 14 Logiikka + 12 Uusi sääntö = 46)
+   ============================================================================ */
+const STATIC_QUESTIONS = [
+  // --- SANALLISET (20: 5 per tier) ---
+  { id: 'st_s1', topic: 'sanalliset', tier: 1, tag: 'Koris', text: 'ToPo teki ensimmäisellä puoliajalla 34 pistettä ja toisella 29 pistettä. Kuinka monta pistettä joukkue teki yhteensä?', answer: 63, unit: 'p', hints: ['Lue: kysytään yhteispistemäärää.', 'Laske puoliaikojen pisteet yhteen.', 'Laske 34 + 29.'], solution: '34 + 29 = 63 pistettä.' },
+  { id: 'st_s2', topic: 'sanalliset', tier: 1, tag: 'Raha', text: 'Olli ostaa eväsleivän (4 €) ja mehun (2 €). Hän maksaa 20 euron setelillä. Kuinka monta euroa hän saa takaisin?', answer: 14, unit: '€', hints: ['Laske ensin ostosten yhteishinta.', '4 € + 2 € = 6 €.', 'Vähennä 6 € 20 eurosta.'], solution: '1. Ostokset: 4 + 2 = 6 €.\n2. Takaisin: 20 − 6 = 14 €.' },
+  { id: 'st_s3', topic: 'sanalliset', tier: 1, tag: 'Aika', text: 'Koristreenit alkavat klo 17.15 ja päättyvät klo 18.45. Kuinka monta minuuttia treenit kestävät?', answer: 90, unit: 'min', hints: ['17.15 → 18.15 on tasan 1 tunti (60 min).', 'Lisää loput minuutit 18.15 → 18.45 (30 min).', 'Laske 60 + 30.'], solution: '1 tunti 30 minuuttia = 60 + 30 = 90 min.' },
+  { id: 'st_s4', topic: 'sanalliset', tier: 1, tag: 'Jako', text: 'Valmentajalla on 48 juomapulloa, jotka jaetaan tasan 8 pelaajan kesken. Montako pulloa kukin pelaaja saa?', answer: 6, unit: 'kpl', hints: ['Tasajako tarkoittaa jakolaskua.', 'Jaa 48 luvulla 8.', 'Mikä luku kertaa 8 on 48?'], solution: '48 ÷ 8 = 6 kpl.' },
+  { id: 'st_s5', topic: 'sanalliset', tier: 1, tag: 'Koris', text: 'Olli johti heittokisaa pistein 18–11. Kuinka monta pistettä enemmän Ollilla oli kuin vastustajalla?', answer: 7, unit: 'p', hints: ['Kysytään pisteiden erotusta.', 'Vähennä pienempi suuremmasta.', 'Laske 18 − 11.'], solution: '18 − 11 = 7 pistettä.' },
+
+  { id: 'st_s6', topic: 'sanalliset', tier: 2, tag: 'Koris', text: 'Olli heitti pelissä 22 pistettä: 4 vapaaheittoa (1 p) ja 2 kolmosta (3 p). Loput tulivat kahden pisteen heitoista. Montako kakkosta hän sai sisään?', answer: 6, unit: 'kpl', hints: ['Laske vaparit (4) ja kolmoset (6) yhteen.', 'Vähennä 10 pistettä 22:sta → 12 p kakkosista.', 'Jaa 12 kahdella.'], solution: '1. 4·1 + 2·3 = 10 p.\n2. Kakkosista: 22 − 10 = 12 p.\n3. Kakkosia: 12 ÷ 2 = 6 kpl.' },
+  { id: 'st_s7', topic: 'sanalliset', tier: 2, tag: 'Harhautus', text: '6A-luokalla on 24 oppilasta, joiden keskipituus on 155 cm. Heistä 10 kävelee ja 8 pyöräilee kouluun. Loput tulevat bussilla. Montako oppilasta tulee bussilla?', answer: 6, unit: 'kpl', hints: ['Huomaa harhautustieto: keskipituudella ei tee mitään!', 'Vähennä kävelijät ja pyöräilijät 24:stä.', 'Laske 24 − 10 − 8.'], solution: '24 − 10 − 8 = 6 oppilasta.' },
+  { id: 'st_s8', topic: 'sanalliset', tier: 2, tag: 'Prosentti', text: 'Koripallo maksaa normaalisti 60 €. Alennusmyynnissä siitä saa 25 % alennuksen. Kuinka monta euroa pallo maksaa nyt?', answer: 45, unit: '€', hints: ['25 % on sama kuin yksi neljäsosa (1/4).', 'Alennus on 60 € ÷ 4 = 15 €.', 'Vähennä 15 € 60 eurosta.'], solution: '1. Alennus: 60 ÷ 4 = 15 €.\n2. Hinta: 60 − 15 = 45 €.' },
+  { id: 'st_s9', topic: 'sanalliset', tier: 2, tag: 'Yksiköt', text: 'Urheilujuomaa on 2,4 litraa. Se kaadetaan tasan 3 dl:n laseihin. Montako täyttä lasia saadaan?', answer: 8, unit: 'kpl', hints: ['Muunna ensin litrat desilitroiksi (1 l = 10 dl).', '2,4 l = 24 dl.', 'Jaa 24 dl luvulla 3 dl.'], solution: '2,4 l = 24 dl.\n24 ÷ 3 = 8 lasia.' },
+  { id: 'st_s10', topic: 'sanalliset', tier: 2, tag: 'Raha', text: 'Kaksi samanlaista vihkoa ja yksi penaali maksavat yhteensä 17 €. Penaali maksaa 5 € enemmän kuin vihko. Kuinka monta euroa yksi vihko maksaa?', answer: 4, unit: '€', hints: ['Ota penaalin "ylimääräinen" 5 € pois kokonaishinnasta.', 'Nyt 3 vihkoa maksaa 12 €.', 'Jaa 12 € kolmella.'], solution: '1. 17 − 5 = 12 €.\n2. 12 ÷ 3 = 4 €.' },
+
+  { id: 'st_s11', topic: 'sanalliset', tier: 3, tag: 'Koris', text: 'Olli on pelannut 4 ottelua pistekeskiarvolla 14 p. Kuinka monta pistettä hänen on tehtävä 5. pelissä, jotta keskiarvo nousee tasan 16 pisteeseen?', answer: 24, unit: 'p', hints: ['Muuta keskiarvot kokonaispisteiksi!', 'Nyt: 4 · 14 = 56 p. Tavoite: 5 · 16 = 80 p.', 'Laske 80 − 56.'], solution: '1. 4 · 14 = 56 p.\n2. 5 · 16 = 80 p.\n3. 80 − 56 = 24 p.' },
+  { id: 'st_s12', topic: 'sanalliset', tier: 3, tag: 'Nopeus', text: 'Pyöräilijä ajaa nopeudella 18 km/h. Kuinka monta kilometriä hän ehtii ajaa 40 minuutissa?', answer: 12, unit: 'km', hints: ['20 min on 1/3 tunnista.', '20 minuutissa hän ajaa 18 ÷ 3 = 6 km.', 'Kerro 6 km kahdella (40 min).'], solution: '1. 20 min = 1/3 h → 6 km.\n2. 40 min = 2 · 6 km = 12 km.' },
+  { id: 'st_s13', topic: 'sanalliset', tier: 3, tag: 'Ikä', text: 'Äiti on 42-vuotias ja poika 12-vuotias. Kuinka monen vuoden kuluttua äiti on tasan 3 kertaa niin vanha kuin poika?', answer: 3, unit: 'v', hints: ['Ikäero on 42 − 12 = 30 vuotta. Se ei muutu!', 'Kun äiti on 3× pojan ikäinen, ikäero on 2× pojan ikä.', '2 · poika = 30 → poika on 15 v. Paljonko 15 − 12 on?'], solution: 'Ikäero = 30 v = 2 osaa → poika silloin 15 v.\n15 − 12 = 3 vuoden kuluttua (äiti 45, poika 15).' },
+  { id: 'st_s14', topic: 'sanalliset', tier: 3, tag: 'Arki', text: 'Täysi vesikannu painaa 1 400 g. Kun puolet vedestä on kaadettu pois, kannu ja vesi painavat 900 g. Kuinka monta grammaa tyhjä kannu painaa?', answer: 400, unit: 'g', hints: ['Puolet vedestä painaa 1400 − 900 = 500 g.', 'Kaikki vesi painaa 2 · 500 = 1000 g.', 'Vähennä 1000 g 1400 grammasta.'], solution: '1. Puolet vedestä: 500 g → kaikki vesi 1000 g.\n2. Tyhjä kannu: 1400 − 1000 = 400 g.' },
+  { id: 'st_s15', topic: 'sanalliset', tier: 3, tag: 'Kirja', text: 'Kirjassa on 180 sivua. Maanantaina Sara lukee 1/5 kirjasta. Tiistaina hän lukee 1/4 jäljellä olevista. Montako sivua on vielä lukematta?', answer: 108, unit: 'sivua', hints: ['Maanantai: 180 ÷ 5 = 36 sivua. Jäljellä 144.', 'Tiistai: 144 ÷ 4 = 36 sivua.', 'Laske 144 − 36.'], solution: '1. Ma: 36 s, jäljellä 144 s.\n2. Ti: 144 ÷ 4 = 36 s.\n3. Lukematta: 144 − 36 = 108 sivua.' },
+
+  { id: 'st_s16', topic: 'sanalliset', tier: 4, tag: 'Alennus', text: 'Pyörä maksaa 400 €. Hintaa lasketaan 10 %. Seuraavalla viikolla uutta hintaa lasketaan vielä 10 %. Kuinka monta euroa pyörä maksaa nyt?', answer: 324, unit: '€', hints: ['Varo ansaa! Kaksi 10 % alennusta ei ole 20 %!', '1. alennus: 400 − 40 = 360 €.', '2. alennus: 10 % luvusta 360 on 36 €. Laske 360 − 36.'], solution: '1. 400 − 40 = 360 €.\n2. 360 − 36 = 324 €.' },
+  { id: 'st_s17', topic: 'sanalliset', tier: 4, tag: 'Päättely', text: 'Pihalla on kanoja ja lampaita yhteensä 15. Niillä on yhteensä 42 jalkaa. Kuinka monta lammasta pihalla on?', answer: 6, unit: 'kpl', hints: ['Jos kaikki 15 olisivat kanoja, jalkoja olisi 30.', 'Ylimääräisiä jalkoja jää 42 − 30 = 12.', 'Joka lammas tuo +2 jalkaa → 12 ÷ 2.'], solution: '1. 15 · 2 = 30 jalkaa.\n2. 42 − 30 = 12 ylimääräistä.\n3. 12 ÷ 2 = 6 lammasta.' },
+  { id: 'st_s18', topic: 'sanalliset', tier: 4, tag: 'Työ', text: 'Aino maalaa aidan yksin 3 tunnissa ja Veeti yksin 6 tunnissa. Kuinka monta tuntia kestää, jos he maalaavat sen yhdessä?', answer: 2, unit: 'h', hints: ['Mieti, montako aitaa he maalaavat yhdessä 6 tunnissa!', 'Aino maalaa 2 aitaa, Veeti 1 aidan = 3 aitaa.', 'Jos 3 aitaa vie 6 h, 1 aita vie 6 ÷ 3 h.'], solution: '6 tunnissa: 2 + 1 = 3 aitaa.\n1 aita: 6 ÷ 3 = 2 tuntia.' },
+  { id: 'st_s19', topic: 'sanalliset', tier: 4, tag: 'Kilpailu', text: 'Tietokilpailussa oikeasta saa +5 p ja väärästä −2 p. Kaikkiin 10 kysymykseen vastataan. Olli sai 29 p. Montako meni oikein?', answer: 7, unit: 'kpl', hints: ['Täydet pisteet olisivat 50 p. Olli jäi 21 p täysistä.', 'Yksi väärä tiputtaa tulosta 5 + 2 = 7 pistettä!', 'Vääriä: 21 ÷ 7 = 3 kpl. Oikeita: 10 − 3.'], solution: '1. 50 − 29 = 21 p puuttuu.\n2. 21 ÷ 7 = 3 väärää.\n3. 10 − 3 = 7 oikein.' },
+  { id: 'st_s20', topic: 'sanalliset', tier: 4, tag: 'Käänteinen', text: 'Leo käyttää säästöistään ensin 1/3 kirjaan ja sitten 12 € elokuvalippuun. Jäljelle jää 24 €. Kuinka monta euroa hänellä oli alussa?', answer: 54, unit: '€', hints: ['Kulje takaperin! Ennen lippua oli 24 + 12 = 36 €.', '36 € on 2/3 alun rahoista!', '1/3 = 36 ÷ 2 = 18 €. Alussa 3 · 18 €.'], solution: '1. 24 + 12 = 36 € (= 2/3).\n2. 1/3 = 18 € → 3/3 = 54 €.' },
+
+  // --- LOGIIKKA & GEOMETRIA (14) ---
+  { id: 'st_l1', topic: 'logiikka', tier: 1, tag: 'Geometria', svg: SVGS.grid, text: 'Kuvassa jokainen vihreä ruutu on 1 cm × 1 cm. Kuinka monta cm² on koko vihreän kuvion pinta-ala?', answer: 5, unit: 'cm²', hints: ['Laske vain vihreät ruudut!', 'Ylärivissä on 3, alarivissä 2.', '3 + 2.'], solution: 'Kuviossa on 5 ruutua → 5 cm².' },
+  { id: 'st_l2', topic: 'logiikka', tier: 1, tag: 'Logiikka', text: 'Jonossa Olli on edestä 5. ja takaa 5. Kuinka monta lasta jonossa on yhteensä?', answer: 9, unit: 'kpl', hints: ['Älä laske Ollia kahdesti!', 'Edessä on 4, takana 4, keskellä Olli.', '4 + 1 + 4.'], solution: '4 + 1 + 4 = 9 lasta.' },
+  { id: 'st_l3', topic: 'logiikka', tier: 1, tag: 'Geometria', text: 'Neliön yhden sivun pituus on 7 cm. Kuinka monta senttimetriä on sen piiri?', answer: 28, unit: 'cm', hints: ['Neliössä on 4 yhtä pitkää sivua.', 'Piiri on kaikkien sivujen summa.', '4 · 7.'], solution: '4 · 7 = 28 cm.' },
+  { id: 'st_l4', topic: 'logiikka', tier: 1, tag: 'Vaaka', svg: SVGS.scale, text: 'Vaaka on tasapainossa. Vasemmalla on kaksi samanpainoista koripalloa ja oikealla 5 kg ja 7 kg punnukset. Kuinka monta kiloa yksi pallo painaa?', answer: 6, unit: 'kg', hints: ['Oikealla on yhteensä 5 + 7 = 12 kg.', 'Kaksi palloa painaa siis 12 kg.', 'Jaa 12 kahdella.'], solution: '12 ÷ 2 = 6 kg.' },
+  { id: 'st_l5', topic: 'logiikka', tier: 2, tag: 'Geometria', svg: SVGS.grid, text: 'Sama kuvio (1 ruutu = 1 cm × 1 cm). Kuinka monta senttimetriä on vihreän kuvion PIIRI (ulkoreunan pituus)?', answer: 12, unit: 'cm', hints: ['Kävele sormella kuvion ulkoreunaa pitkin ja laske 1 cm pätkät.', 'Ylhäällä 3, oikealla 2, vasemmalla 2, alhaalla 1 + 1 + 1 + 1 + 1.', '3 + 2 + 2 + 5.'], solution: 'Ulkoreunassa on 12 ruudun sivua → 12 cm.' },
+  { id: 'st_l6', topic: 'logiikka', tier: 2, tag: 'Geometria', svg: SVGS.triangle, text: 'Tasakylkisen kolmion huippukulma on 50° ja kantakulmat ovat yhtä suuret. Kuinka monta astetta on yksi kantakulma?', answer: 65, unit: '°', hints: ['Kolmion kulmien summa on aina 180°.', '180° − 50° = 130°.', 'Jaa 130° kahdella.'], solution: '(180 − 50) ÷ 2 = 65°.' },
+  { id: 'st_l7', topic: 'logiikka', tier: 2, tag: 'Kello', svg: SVGS.clock, text: 'Kuinka suuri on kellon tunti- ja minuuttiviisarin välinen pienempi kulma tasan klo 4.00?', answer: 120, unit: '°', hints: ['Koko ympyrä on 360°.', '1 tuntiväli = 360° ÷ 12 = 30°.', '4 · 30°.'], solution: '4 · 30° = 120°.' },
+  { id: 'st_l8', topic: 'logiikka', tier: 2, tag: 'Kombinatoriikka', text: 'Ollilla on 3 pelipaitaa, 2 shortseja ja 2 paria sukkia. Montako erilaista peliasua (paita + shortsit + sukat) hän voi valita?', answer: 12, unit: 'kpl', hints: ['Kerro vaihtoehtojen määrät keskenään.', '3 · 2 · 2.', '6 · 2.'], solution: '3 · 2 · 2 = 12 asua.' },
+  { id: 'st_l9', topic: 'logiikka', tier: 3, tag: 'Geometria', svg: SVGS.lShape, text: 'Laske kuvan L-muotoisen harjoitusalueen pinta-ala neliömetreinä.', answer: 42, unit: 'm²', hints: ['Jaa kuvio kahteen suorakulmioon!', 'Vasen pystypala: 4 m × 6 m = 24 m².', 'Oikea pala: leveys (10 − 4) = 6 m, korkeus 3 m → 18 m². Laske 24 + 18.'], solution: '1. Vasen: 4 · 6 = 24 m².\n2. Oikea: 6 · 3 = 18 m².\n3. Yhteensä: 42 m².' },
+  { id: 'st_l10', topic: 'logiikka', tier: 3, tag: 'Venn', svg: SVGS.venn, text: 'Luokassa on 20 oppilasta. Jokainen pelaa korista, futista tai molempia. 13 pelaa korista ja 11 pelaa futista. Montako pelaa MOLEMPIA?', answer: 4, unit: 'kpl', hints: ['Laske 13 + 11 = 24.', 'Miksi summa on 4 enemmän kuin 20 oppilasta?', 'Koska molempia pelaavat laskettiin kahdesti!'], solution: '13 + 11 − 20 = 4 oppilasta.' },
+  { id: 'st_l11', topic: 'logiikka', tier: 3, tag: 'Geometria', text: 'Suorakulmion pituus on 2 kertaa sen leveys. Jos piiri on 42 cm, mikä on pinta-ala (cm²)?', answer: 98, unit: 'cm²', hints: ['Leveys = 1 osa, pituus = 2 osaa. Piiri = 6 osaa.', 'Leveys = 42 ÷ 6 = 7 cm. Pituus = 14 cm.', 'Ala = 7 · 14.'], solution: 'Leveys 7 cm, pituus 14 cm → 7 · 14 = 98 cm².' },
+  { id: 'st_l12', topic: 'logiikka', tier: 3, tag: 'Kuutiot', text: 'Lattialla on 3 × 3 × 3 -kuutio (27 pikkukuutiota). Kuinka monta pikkukuutiota on täysin piilossa kuution sisällä?', answer: 1, unit: 'kpl', hints: ['Poista uloin kerros joka puolelta.', 'Jäljelle jää 1 × 1 × 1 -kuutio.', 'Vain keskimmäinen kuutio!'], solution: 'Keskellä on täsmälleen 1 piilossa oleva kuutio.' },
+  { id: 'st_l13', topic: 'logiikka', tier: 4, tag: 'Kuutiot', text: '3 × 3 × 3 -kuution koko ulkopinta maalataan oranssiksi. Monellako pikkukuutiolla on maalia täsmälleen KAHDESTA sivusta?', answer: 12, unit: 'kpl', hints: ['Kulmapaloissa on 3 väriä, keskipaloissa 1.', '2 väriä on jokaisen reunan (särmän) keskimmäisessä palassa.', 'Kuutiossa on 4 + 4 + 4 reunaa.'], solution: 'Kuutiossa on 12 särmää → 12 palaa.' },
+  { id: 'st_l14', topic: 'logiikka', tier: 4, tag: 'Kello', text: 'Kuinka suuri on kellon tunti- ja minuuttiviisarin välinen pienempi kulma klo 2.30?', answer: 105, unit: '°', hints: ['Klo 2.30 minuuttiviisari on 6:ssa (180°).', 'Tuntiviisari on puolivälissä 2:n ja 3:n välissä (2,5 tuntiväliä).', '2,5 · 30° = 75°. Laske 180° − 75°.'], solution: '1. Minuuttiviisari: 180°.\n2. Tuntiviisari: 2,5 · 30° = 75°.\n3. Erotus: 105°.' },
+
+  // --- UUSI SÄÄNTÖ (12) ---
+  { id: 'st_u1', topic: 'uusi_saanto', tier: 1, tag: 'Operaattori', text: 'Sääntö: a ★ b = a + 2 · b\n\nLaske 5 ★ 4.', answer: 13, unit: '', hints: ['Sijoita a = 5 ja b = 4.', 'Kertolasku ensin: 2 · 4 = 8.', 'Laske 5 + 8.'], solution: '5 + 2 · 4 = 5 + 8 = 13.' },
+  { id: 'st_u2', topic: 'uusi_saanto', tier: 1, tag: 'Operaattori', text: 'Sääntö: a ◆ b = a · b − 3\n\nLaske 4 ◆ 5.', answer: 17, unit: '', hints: ['Sijoita a = 4 ja b = 5.', '4 · 5 = 20.', '20 − 3.'], solution: '4 · 5 − 3 = 17.' },
+  { id: 'st_u3', topic: 'uusi_saanto', tier: 1, tag: 'Pelisääntö', text: 'Uudessa pelissä koriputki antaa pisteitä: 1. kori = 1 p, 2. kori = 2 p, 3. kori = 3 p. Ohi nollaa putken.\nSarja: OSUMA, OSUMA, OHI, OSUMA, OSUMA, OSUMA.\nMontako pistettä yhteensä?', answer: 9, unit: 'p', hints: ['Kirjoita pisteet alle: 1, 2, 0, ...', 'OHI jälkeen alkaa taas 1:stä!', '1 + 2 + 0 + 1 + 2 + 3.'], solution: '1 + 2 + 0 + 1 + 2 + 3 = 9 p.' },
+  { id: 'st_u4', topic: 'uusi_saanto', tier: 2, tag: 'Binääri', text: 'Binääriluvuissa paikkojen arvot ovat 8, 4, 2 ja 1. Esim. 1011 = 8 + 0 + 2 + 1 = 11.\n\nMikä luku on 1101?', answer: 13, unit: '', hints: ['Laita numerot 1 1 0 1 paikkojen 8 4 2 1 alle.', 'Ota mukaan vain ykköset.', '8 + 4 + 1.'], solution: '1·8 + 1·4 + 0·2 + 1·1 = 13.' },
+  { id: 'st_u5', topic: 'uusi_saanto', tier: 2, tag: 'Potenssi', text: 'Merkintä a ↑ b tarkoittaa, että a kerrotaan itsellään b kertaa. Esim. 2 ↑ 3 = 2·2·2 = 8.\n\nLaske 3 ↑ 3 + 2 ↑ 2.', answer: 31, unit: '', hints: ['3 ↑ 3 = 3 · 3 · 3 = 27.', '2 ↑ 2 = 2 · 2 = 4.', '27 + 4.'], solution: '27 + 4 = 31.' },
+  { id: 'st_u6', topic: 'uusi_saanto', tier: 2, tag: 'Robotti', text: 'Robotti alkaa pisteestä (0, 0). Käsky O = +1 oikealle (x), Y = +1 ylös (y), V = −1 vasemmalle (x).\nKäskysarja: O, O, O, Y, V, Y.\nMikä on robotin x-koordinaatti lopuksi?', answer: 2, unit: '', hints: ['Seuraa vain x-koordinaattia (O ja V).', 'O = +1, V = −1. Y ei muuta x:ää!', '0 + 1 + 1 + 1 − 1.'], solution: '3 oikealle, 1 vasemmalle → x = 2.' },
+  { id: 'st_u7', topic: 'uusi_saanto', tier: 3, tag: 'Sisäkkäinen', text: 'Sääntö: a ⊕ b = (a + b) · 2\n\nLaske (3 ⊕ 1) ⊕ 2.', answer: 20, unit: '', hints: ['Laske ensin sulut: 3 ⊕ 1 = (3 + 1) · 2.', 'Sulut = 8.', 'Nyt 8 ⊕ 2 = (8 + 2) · 2.'], solution: '1. 3 ⊕ 1 = 8.\n2. 8 ⊕ 2 = (8 + 2) · 2 = 20.' },
+  { id: 'st_u8', topic: 'uusi_saanto', tier: 3, tag: 'Kertoma', text: 'n! tarkoittaa kaikkien lukujen tuloa 1:stä n:ään. Esim. 4! = 1·2·3·4 = 24.\n\nLaske 5! − 4!.', answer: 96, unit: '', hints: ['5! = 4! · 5 = 24 · 5.', '5! = 120.', '120 − 24.'], solution: '120 − 24 = 96.' },
+  { id: 'st_u9', topic: 'uusi_saanto', tier: 3, tag: 'Kellomatikka', text: 'Kellomatikassa (mod 7) otetaan vain jakojäännös seitsemällä jaettaessa. Esim. 10 mod 7 = 3.\n\nLaske (15 + 11) mod 7.', answer: 5, unit: '', hints: ['15 + 11 = 26.', '3 · 7 = 21.', 'Mikä jää yli? 26 − 21.'], solution: '26 = 3 · 7 + 5 → vastaus 5.' },
+  { id: 'st_u10', topic: 'uusi_saanto', tier: 4, tag: 'Lukukone', text: 'Lukukone: parillinen jaetaan 2:lla; pariton kerrotaan 3:lla ja lisätään 1.\nSyötät luvun 5 ja ajat koneen 3 kertaa peräkkäin. Mikä luku tulee lopuksi?', answer: 4, unit: '', hints: ['1. kierros (5 pariton): 3·5 + 1 = 16.', '2. kierros (16 parillinen): 16 ÷ 2 = 8.', '3. kierros (8 parillinen): 8 ÷ 2.'], solution: '5 → 16 → 8 → 4.' },
+  { id: 'st_u11', topic: 'uusi_saanto', tier: 4, tag: 'Käänteinen', text: 'Sääntö: a ▲ b = 3 · a − b\n\nTiedetään, että x ▲ 5 = 16. Mikä luku on x?', answer: 7, unit: '', hints: ['Kirjoita: 3 · x − 5 = 16.', 'Lisää 5: 3 · x = 21.', 'Jaa 21 kolmella.'], solution: '3x − 5 = 16 → 3x = 21 → x = 7.' },
+  { id: 'st_u12', topic: 'uusi_saanto', tier: 4, tag: 'Tarkistus', text: 'Kortin tarkistusnumero lasketaan: (3 · eka + toka + 3 · kolmas) mod 10.\n\nMikä on koodin 4-2-7 tarkistusnumero?', answer: 5, unit: '', hints: ['3 · 4 + 2 + 3 · 7.', '12 + 2 + 21 = 35.', '35 mod 10 on viimeinen numero!'], solution: '3·4 + 2 + 3·7 = 35 → 35 mod 10 = 5.' }
+];
+
+/* ============================================================================
+   4. DYNAMIC GENERATORS (16 Sanalliset + Päässälasku + 4 Logiikka + 3 Uusi)
+   ============================================================================ */
+let genSeq = 1;
+const uid = (p) => `dyn_${p}_${Date.now()}_${genSeq++}`;
+
+// --- 16 Dynamic Sanalliset templates (4 per tier) ---
+function genSanalliset(tier) {
+  const name = pick(['Olli', 'Eetu', 'Aino', 'Sara', 'Leo', 'Milla']);
+  if (tier === 1) {
+    const t = randInt(1, 4);
+    if (t === 1) {
+      const a = randInt(12, 38), b = randInt(10, 35);
+      return { id: uid('s1'), topic: 'sanalliset', tier: 1, tag: 'Koris', text: `${name}n joukkue teki ekalla puoliajalla ${a} pistettä ja tokalla ${b} pistettä. Montako pistettä joukkue teki yhteensä?`, answer: a + b, unit: 'p', hints: ['Laske molempien puoliaikojen pisteet yhteen.', `Yhteenlasku: ${a} + ${b}.`, 'Laske kymmenet ja ykköset erikseen.'], solution: `${a} + ${b} = ${a + b} pistettä.` };
+    }
+    if (t === 2) {
+      const a = randInt(3, 9), b = randInt(2, 6), pay = 20;
+      const ans = pay - (a + b);
+      return { id: uid('s1'), topic: 'sanalliset', tier: 1, tag: 'Raha', text: `${name} ostaa välipalan (${a} €) ja juoman (${b} €). Hän maksaa 20 € setelillä. Paljonko hän saa takaisin?`, answer: ans, unit: '€', hints: ['Laske ensin ostosten summa.', `${a} + ${b} = ${a + b} €.`, `Vähennä ${a + b} luvusta 20.`], solution: `20 − (${a} + ${b}) = ${ans} €.` };
+    }
+    if (t === 3) {
+      const per = randInt(4, 9), players = randInt(5, 10), tot = per * players;
+      return { id: uid('s1'), topic: 'sanalliset', tier: 1, tag: 'Jako', text: `Turnauksessa jaetaan ${tot} banaania tasan ${players} pelaajalle. Montako banaania kukin saa?`, answer: per, unit: 'kpl', hints: ['Jaa kokonaismäärä pelaajien määrällä.', `Laske ${tot} ÷ ${players}.`, `Mikä luku · ${players} = ${tot}?`], solution: `${tot} ÷ ${players} = ${per} kpl.` };
+    }
+    const mins = pick([45, 60, 75, 90, 105]);
+    const h = 16, m = 0, eh = h + Math.floor(mins / 60), em = mins % 60;
+    const endStr = `${eh}.${String(em).padStart(2, '0')}`;
+    return { id: uid('s1'), topic: 'sanalliset', tier: 1, tag: 'Aika', text: `Harjoitukset alkavat klo 16.00 ja päättyvät klo ${endStr}. Kuinka monta minuuttia ne kestävät?`, answer: mins, unit: 'min', hints: ['1 tunti on 60 minuuttia.', 'Laske täydet tunnit + ylimääräiset minuutit.', `60 min · ${Math.floor(mins / 60)} + ${em} min.`], solution: `Klo 16.00 → ${endStr} on ${mins} minuuttia.` };
+  }
+  if (tier === 2) {
+    const t = randInt(1, 4);
+    if (t === 1) {
+      const p2 = randInt(2, 7), p3 = randInt(1, 4), ft = randInt(1, 6);
+      const ans = p2 * 2 + p3 * 3 + ft;
+      return { id: uid('s2'), topic: 'sanalliset', tier: 2, tag: 'Koris', text: `${name} upotti pelissä ${p2} kakkosta, ${p3} kolmosta ja ${ft} vapaaheittoa (1 p). Montako pistettä hän teki yhteensä?`, answer: ans, unit: 'p', hints: ['Kerro kakkoset 2:lla ja kolmoset 3:lla.', `${p2}·2 = ${p2 * 2}, ${p3}·3 = ${p3 * 3}.`, `Laske ${p2 * 2} + ${p3 * 3} + ${ft}.`], solution: `${p2}·2 + ${p3}·3 + ${ft} = ${ans} p.` };
+    }
+    if (t === 2) {
+      const pct = pick([10, 20, 25, 50]), base = pick([40, 60, 80, 100, 120]);
+      const disc = (base * pct) / 100, ans = base - disc;
+      return { id: uid('s2'), topic: 'sanalliset', tier: 2, tag: 'Prosentti', text: `Pelipaita maksaa ${base} €. Siitä saa ${pct} % alennuksen. Kuinka monta euroa paita maksaa alennuksen jälkeen?`, answer: ans, unit: '€', hints: [`Laske ensin ${pct} % luvusta ${base}.`, `Alennus on ${disc} €.`, `Vähennä ${disc} € luvusta ${base} €.`], solution: `Alennus: ${disc} € → uusi hinta ${base} − ${disc} = ${ans} €.` };
+    }
+    if (t === 3) {
+      const tot = randInt(22, 30), a = randInt(6, 10), b = randInt(6, 10), decoy = randInt(145, 165);
+      const ans = tot - a - b;
+      return { id: uid('s2'), topic: 'sanalliset', tier: 2, tag: 'Harhautus', text: `Leirillä on ${tot} nuorta, joiden keskipituus on ${decoy} cm. Heistä ${a} on 5.-luokkalaisia ja ${b} on 6.-luokkalaisia. Loput ovat 7.-luokkalaisia. Montako 7.-luokkalaista leirillä on?`, answer: ans, unit: 'kpl', hints: ['Bongaa harhautustieto! Keskipituudella ei tee mitään.', `Laske ${a} + ${b} = ${a + b}.`, `Vähennä ${a + b} luvusta ${tot}.`], solution: `${tot} − ${a} − ${b} = ${ans} kpl.` };
+    }
+    const cups = randInt(5, 10), dlPer = pick([2, 3]);
+    const totDl = cups * dlPer, liters = fmtFi(totDl / 10);
+    return { id: uid('s2'), topic: 'sanalliset', tier: 2, tag: 'Yksiköt', text: `Mehua on ${liters} litraa. Se kaadetaan tasan ${dlPer} dl:n laseihin. Montako lasia saadaan?`, answer: cups, unit: 'kpl', hints: ['Muunna litrat desilitroiksi (1 l = 10 dl).', `${liters} l = ${totDl} dl.`, `Jaa ${totDl} luvulla ${dlPer}.`], solution: `${liters} l = ${totDl} dl → ${totDl} ÷ ${dlPer} = ${cups} lasia.` };
+  }
+  if (tier === 3) {
+    const t = randInt(1, 4);
+    if (t === 1) {
+      const v = pick([12, 18, 24, 30]), mins = pick([20, 30, 40]);
+      const ans = (v * mins) / 60;
+      return { id: uid('s3'), topic: 'sanalliset', tier: 3, tag: 'Nopeus', text: `${name} pyöräilee tasaisella nopeudella ${v} km/h. Kuinka monta kilometriä hän ajaa ${mins} minuutissa?`, answer: ans, unit: 'km', hints: [`Mieti, mikä osa tunnista ${mins} min on.`, '10 min on 1/6 tunnista.', `Laske ${v} · (${mins}/60).`], solution: `${v} km/h · (${mins}/60) h = ${ans} km.` };
+    }
+    if (t === 2) {
+      const kids = randInt(4, 7), each = randInt(6, 12), extra = randInt(4, 10);
+      const tot = kids * each + extra;
+      return { id: uid('s3'), topic: 'sanalliset', tier: 3, tag: 'Raha', text: `Valmentajan lahja maksaa ${tot} €. Yksi vanhempi maksaa siitä ${extra} € ja loput jaetaan tasan ${kids} pelaajan kesken. Paljonko yksi pelaaja maksaa?`, answer: each, unit: '€', hints: [`Vähennä ensin vanhemman osuus ${extra} €.`, `Jaettavaa jää ${tot - extra} €.`, `Jaa ${tot - extra} luvulla ${kids}.`], solution: `(${tot} − ${extra}) ÷ ${kids} = ${each} €.` };
+    }
+    if (t === 3) {
+      const w = randInt(4, 9), l = w + randInt(3, 6), rounds = randInt(2, 4);
+      const ans = 2 * (w + l) * rounds;
+      return { id: uid('s3'), topic: 'sanalliset', tier: 3, tag: 'Geometria', text: `Pelikentän pituus on ${l} m ja leveys ${w} m. ${name} juoksee kentän ympäri ${rounds} kertaa. Montako metriä hän juoksee?`, answer: ans, unit: 'm', hints: ['Laske ensin yhden kierroksen pituus (piiri).', `Piiri = 2 · (${l} + ${w}) = ${2 * (l + w)} m.`, `Kerro ${rounds}:lla.`], solution: `2 · (${l} + ${w}) · ${rounds} = ${ans} m.` };
+    }
+    const weeks = randInt(4, 8), save = randInt(5, 10), has = randInt(12, 30);
+    const price = has + weeks * save;
+    return { id: uid('s3'), topic: 'sanalliset', tier: 3, tag: 'Säästö', text: `${name} haluaa ostaa ${price} € maksavat kengät. Hänellä on jo ${has} €, ja hän säästää ${save} € joka viikko. Monenko viikon kuluttua hän voi ostaa kengät?`, answer: weeks, unit: 'vk', hints: [`Laske, paljonko rahaa vielä puuttuu: ${price} − ${has}.`, `Puuttuu ${price - has} €.`, `Jaa ${price - has} luvulla ${save}.`], solution: `(${price} − ${has}) ÷ ${save} = ${weeks} viikkoa.` };
+  }
+  // Tier 4
+  const t = randInt(1, 4);
+  if (t === 1) {
+    const n2 = randInt(3, 7), n3 = randInt(2, 6), totK = n2 + n3, totP = n2 * 2 + n3 * 3;
+    return { id: uid('s4'), topic: 'sanalliset', tier: 4, tag: 'Koris', text: `${name} teki pelissä yhteensä ${totK} pelitilannekoria (vain 2p ja 3p heittoja) ja sai niistä yhteensä ${totP} pistettä. Montako kolmen pisteen heittoa hän sai sisään?`, answer: n3, unit: 'kpl', hints: [`Jos kaikki ${totK} koria olisivat kakkosia, pisteitä olisi ${totK * 2}.`, `Ylimääräisiä pisteitä on ${totP} − ${totK * 2} = ${n3}.`, 'Jokainen kolmonen tuo +1 pisteen lisää kakkoseen verrattuna!'], solution: `1. ${totK} · 2 = ${totK * 2} p.\n2. ${totP} − ${totK * 2} = ${n3} kolmosta.` };
+  }
+  if (t === 2) {
+    const base = pick([200, 300, 400, 500]), p1 = 10, p2 = 10;
+    const after1 = base * 0.9, ans = Math.round(after1 * 0.9);
+    return { id: uid('s4'), topic: 'sanalliset', tier: 4, tag: 'Alennus', text: `Tuote maksaa ${base} €. Hintaa lasketaan ensin ${p1} %. Seuraavalla viikolla uutta hintaa lasketaan vielä ${p2} %. Paljonko tuote maksaa nyt?`, answer: ans, unit: '€', hints: ['Laske alennukset yksi kerrallaan!', `1. alennus: ${base} − ${base / 10} = ${after1} €.`, `2. alennus: vähennä 10 % (${after1 / 10} €) luvusta ${after1} €.`], solution: `1. ${after1} €.\n2. ${after1} − ${after1 / 10} = ${ans} €.` };
+  }
+  if (t === 3) {
+    const end = randInt(6, 14), spent = randInt(4, 12);
+    const start = (end + spent) * 2;
+    return { id: uid('s4'), topic: 'sanalliset', tier: 4, tag: 'Käänteinen', text: `${name} käytti rahoistaan ensin puolet kirjaan ja sitten ${spent} € kahvilaan. Hänelle jäi ${end} €. Paljonko rahaa oli alussa?`, answer: start, unit: '€', hints: ['Kulje lopusta alkuun!', `Ennen kahvilaa oli ${end} + ${spent} = ${end + spent} €.`, `Kerro ${end + spent} kahdella.`], solution: `(${end} + ${spent}) · 2 = ${start} €.` };
+  }
+  const n = randInt(4, 6), avg = randInt(10, 15), newAvg = avg + 2;
+  const need = (n + 1) * newAvg - n * avg;
+  return { id: uid('s4'), topic: 'sanalliset', tier: 4, tag: 'Koris', text: `${name} on pelannut ${n} ottelua keskiarvolla ${avg} p. Montako pistettä hänen pitää tehdä seuraavassa pelissä, jotta keskiarvo nousee tasan ${newAvg} pisteeseen?`, answer: need, unit: 'p', hints: ['Muuta keskiarvot kokonaispisteiksi.', `Nyt: ${n} · ${avg} = ${n * avg} p. Tavoite: ${n + 1} · ${newAvg} = ${(n + 1) * newAvg} p.`, `Vähennä ${(n + 1) * newAvg} − ${n * avg}.`], solution: `${(n + 1) * newAvg} − ${n * avg} = ${need} p.` };
+}
+
+// --- Dynamic Päässälasku (Tiers 1–4) ---
+function genPaassalasku(tier) {
+  if (tier === 1) {
+    const t = randInt(1, 3);
+    if (t === 1) {
+      const a = randInt(14, 48), b = randInt(12, 39);
+      return { id: uid('p1'), topic: 'paassalasku', tier: 1, tag: 'Yhteenlasku', text: `Laske päässä:\n${a} + ${b}`, answer: a + b, unit: '', hints: ['Laske kymmenet ja ykköset erikseen.', `${Math.floor(a / 10) * 10} + ${Math.floor(b / 10) * 10} ja ${(a % 10) + (b % 10)}.`, `Yhdistä summat.`], solution: `${a} + ${b} = ${a + b}.` };
+    }
+    if (t === 2) {
+      const a = randInt(4, 12), b = randInt(3, 9);
+      return { id: uid('p1'), topic: 'paassalasku', tier: 1, tag: 'Kertolasku', text: `Laske:\n${a} × ${b}`, answer: a * b, unit: '', hints: ['Käytä kertotaulua tai pilko luku.', `Esim. ${a - 1} × ${b} + ${b}.`, `${a} × ${b}.`], solution: `${a} × ${b} = ${a * b}.` };
+    }
+    const a = pick([20, 40, 60, 80, 100, 120, 160]);
+    const div = pick([2, 4]);
+    return { id: uid('p1'), topic: 'paassalasku', tier: 1, tag: 'Jakolasku', text: `Paljonko on ${div === 2 ? 'puolet' : 'neljännes'} luvusta ${a}?`, answer: a / div, unit: '', hints: [`Jaa ${a} luvulla ${div}.`, div === 4 ? 'Puolita kahdesti!' : `Puolita ${a}.`, `${a} ÷ ${div}.`], solution: `${a} ÷ ${div} = ${a / div}.` };
+  }
+  if (tier === 2) {
+    const t = randInt(1, 3);
+    if (t === 1) {
+      const a = randInt(5, 20), b = randInt(3, 8), c = randInt(3, 8);
+      return { id: uid('p2'), topic: 'paassalasku', tier: 2, tag: 'Laskujärjestys', text: `Laske:\n${a} + ${b} × ${c}`, answer: a + b * c, unit: '', hints: ['Kertolasku ensin!', `${b} × ${c} = ${b * c}.`, `${a} + ${b * c}.`], solution: `${a} + ${b * c} = ${a + b * c}.` };
+    }
+    if (t === 2) {
+      const pct = pick([10, 20, 25, 50]), base = pick([40, 60, 80, 120, 200]);
+      return { id: uid('p2'), topic: 'paassalasku', tier: 2, tag: 'Prosentit', text: `Paljonko on ${pct} % luvusta ${base}?`, answer: (pct * base) / 100, unit: '', hints: ['50%=½, 25%=¼, 10%=÷10.', `10 % on ${base / 10}.`, `Laske ${pct} % · ${base}.`], solution: `${pct} % · ${base} = ${(pct * base) / 100}.` };
+    }
+    const v = pick([1.5, 2.5, 1.2, 3.4]);
+    return { id: uid('p2'), topic: 'paassalasku', tier: 2, tag: 'Yksiköt', text: `Muunna:\n${fmtFi(v)} m = ? cm`, answer: Math.round(v * 100), unit: 'cm', hints: ['1 m = 100 cm.', 'Siirrä pilkkua 2 askelta oikealle.', `${fmtFi(v)} × 100.`], solution: `${Math.round(v * 100)} cm.` };
+  }
+  if (tier === 3) {
+    const t = randInt(1, 3);
+    if (t === 1) {
+      // Fraction addition -> clean fraction string or decimal accepted
+      const pairs = [[1, 4, 1, 2, '3/4'], [1, 2, 1, 2, '1'], [1, 3, 1, 3, '2/3'], [1, 4, 1, 4, '1/2'], [2, 5, 1, 5, '3/5'], [3, 8, 1, 8, '1/2']];
+      const [n1, d1, n2, d2, ans] = pick(pairs);
+      return { id: uid('p3'), topic: 'paassalasku', tier: 3, tag: 'Murtoluvut', text: `Laske (kirjoita esim. 3/4 tai 0,75):\n${n1}/${d1} + ${n2}/${d2}`, answer: ans, unit: '', hints: ['Lavenna tarvittaessa samannimisiksi.', 'Laske osoittajat yhteen, nimittäjä pysyy.', `Supista lopuksi tarvittaessa.`], solution: `${n1}/${d1} + ${n2}/${d2} = ${ans}.` };
+    }
+    if (t === 2) {
+      const a = randInt(2, 6), x = randInt(3, 11), b = randInt(3, 15);
+      return { id: uid('p3'), topic: 'paassalasku', tier: 3, tag: 'Yhtälö', text: `Mikä luku tulee kysymysmerkin paikalle?\n${a} × ? + ${b} = ${a * x + b}`, answer: x, unit: '', hints: [`Vähennä ensin ${b} oikealta.`, `${a} × ? = ${a * x}.`, `Jaa ${a * x} luvulla ${a}.`], solution: `(${a * x + b} − ${b}) ÷ ${a} = ${x}.` };
+    }
+    const pct = pick([15, 30, 75]), base = pick([40, 80, 120, 200]);
+    return { id: uid('p3'), topic: 'paassalasku', tier: 3, tag: 'Prosentit', text: `Paljonko on ${pct} % luvusta ${base}?`, answer: (pct * base) / 100, unit: '', hints: [`10 % = ${base / 10}, 5 % = ${base / 20}.`, pct === 75 ? '75 % = 3/4.' : 'Yhdistä 10 % ja 5 %.', `${pct} % · ${base}.`], solution: `${(pct * base) / 100}.` };
+  }
+  // Tier 4
+  const t = randInt(1, 3);
+  if (t === 1) {
+    const a = randInt(5, 14), b = randInt(16, 30);
+    return { id: uid('p4'), topic: 'paassalasku', tier: 4, tag: 'Negatiiviset', text: `Laske:\n${a} − ${b}`, answer: a - b, unit: '', hints: ['Ajattele lämpömittaria!', `Lähdet +${a}:sta ja menet ${b} alas.`, `Vastaus on negatiivinen (−${b - a}).`], solution: `${a} − ${b} = ${a - b}.` };
+  }
+  if (t === 2) {
+    const a = randInt(3, 7), b = randInt(4, 9), c = randInt(2, 5), d = randInt(2, 6);
+    const ans = (a + b) * c - d * 2;
+    return { id: uid('p4'), topic: 'paassalasku', tier: 4, tag: 'Laskujärjestys', text: `Laske:\n(${a} + ${b}) × ${c} − ${d} × 2`, answer: ans, unit: '', hints: ['Sulut ensin, sitten kertolaskut.', `Sulut: ${a + b}.`, `${(a + b) * c} − ${d * 2}.`], solution: `${(a + b) * c} − ${d * 2} = ${ans}.` };
+  }
+  const h = pick([1.25, 1.75, 2.25]);
+  return { id: uid('p4'), topic: 'paassalasku', tier: 4, tag: 'Yksiköt', text: `Muunna minuuteiksi:\n${fmtFi(h)} tuntia`, answer: Math.round(h * 60), unit: 'min', hints: ['1 h = 60 min, 0,25 h = 15 min.', 'Laske täydet tunnit + vartit.', `${fmtFi(h)} × 60.`], solution: `${Math.round(h * 60)} min.` };
+}
+
+// --- 4 Dynamic Logiikka generators ---
+function genLogiikka(tier) {
+  const t = randInt(1, 4);
+  if (t === 1) {
+    // Sequence
+    if (tier <= 2) {
+      const s = randInt(3, 15), step = randInt(4, 9);
+      return { id: uid('l'), topic: 'logiikka', tier, tag: 'Lukujono', text: `Mikä luku tulee seuraavaksi?\n${s}, ${s + step}, ${s + 2 * step}, ${s + 3 * step}, ...`, answer: s + 4 * step, unit: '', hints: ['Katso kahden luvun erotus.', `Lisätään aina ${step}.`, `${s + 3 * step} + ${step}.`], solution: `Joka askeleella +${step} → ${s + 4 * step}.` };
+    }
+    const s = randInt(2, 5);
+    const seq = [s, s * 2 + 1, (s * 2 + 1) * 2 + 1, ((s * 2 + 1) * 2 + 1) * 2 + 1];
+    const ans = seq[3] * 2 + 1;
+    return { id: uid('l'), topic: 'logiikka', tier, tag: 'Lukujono', text: `Mikä luku tulee seuraavaksi?\n${seq.join(', ')}, ...`, answer: ans, unit: '', hints: ['Kokeile kertoa kahdella!', 'Sääntö: × 2 + 1.', `${seq[3]} × 2 + 1.`], solution: `× 2 + 1 → ${ans}.` };
+  }
+  if (t === 2) {
+    const w = randInt(4, 12), h = randInt(3, 9), askArea = randInt(0, 1) === 1;
+    const ans = askArea ? w * h : 2 * (w + h);
+    return { id: uid('l'), topic: 'logiikka', tier, tag: 'Geometria', svg: svgRect(w, h, 'm'), text: `Laske kuvan suorakulmion ${askArea ? 'pinta-ala' : 'piiri'}.`, answer: ans, unit: askArea ? 'm²' : 'm', hints: [askArea ? 'Pinta-ala = pituus × leveys.' : 'Piiri = kaikkien sivujen summa.', askArea ? `${w} × ${h}.` : `2 × (${w} + ${h}).`, 'Tarkista yksikkö!'], solution: askArea ? `${w} · ${h} = ${ans} m².` : `2 · (${w} + ${h}) = ${ans} m.` };
+  }
+  if (t === 3) {
+    const n = randInt(4, 7), ans = (n * (n - 1)) / 2;
+    return { id: uid('l'), topic: 'logiikka', tier: Math.max(2, tier), tag: 'Turnaus', text: `Koripallolohkossa on ${n} joukkuetta. Jokainen pelaa jokaista muuta vastaan kerran. Montako ottelua pelataan yhteensä?`, answer: ans, unit: 'kpl', hints: [`Ensimmäinen joukkue pelaa ${n - 1} ottelua.`, `Laske yhteen (${n - 1}) + (${n - 2}) + ... + 1.`, `Kaava: ${n} · ${n - 1} ÷ 2.`], solution: `${n} · ${n - 1} ÷ 2 = ${ans} ottelua.` };
+  }
+  const x = randInt(3, 12), extra = randInt(2, 8), rhs = 2 * x + extra;
+  return { id: uid('l'), topic: 'logiikka', tier, tag: 'Vaaka', text: `Tasapainovaa'an vasemmalla puolella on 2 samanlaista palloa ja ${extra} kg punnus. Oikealla on ${rhs} kg. Kuinka monta kiloa yksi pallo painaa?`, answer: x, unit: 'kg', hints: [`Ota ${extra} kg pois molemmilta puolilta.`, `2 palloa = ${rhs - extra} kg.`, `Jaa ${rhs - extra} kahdella.`], solution: `(${rhs} − ${extra}) ÷ 2 = ${x} kg.` };
+}
+
+// --- 3 Dynamic Uusi sääntö generators ---
+function genUusiSaanto(tier) {
+  const t = randInt(1, 3);
+  if (t === 1) {
+    const k = randInt(2, 3), a = randInt(3, 9), b = randInt(2, 8);
+    const ans = k * a + b;
+    return { id: uid('u'), topic: 'uusi_saanto', tier, tag: 'Operaattori', text: `Uusi sääntö: a ★ b = ${k} · a + b\n\nLaske ${a} ★ ${b}.`, answer: ans, unit: '', hints: [`Sijoita a = ${a} ja b = ${b}.`, `Kertolasku ensin: ${k} · ${a} = ${k * a}.`, `${k * a} + ${b}.`], solution: `${k}·${a} + ${b} = ${ans}.` };
+  }
+  if (t === 2) {
+    const m = pick([5, 6, 7, 8]), a = randInt(10, 22), b = randInt(4, 15);
+    const ans = (a + b) % m;
+    return { id: uid('u'), topic: 'uusi_saanto', tier: Math.max(2, tier), tag: 'Kellomatikka', text: `a mod ${m} on jakojäännös, kun a jaetaan ${m}:llä.\n\nLaske (${a} + ${b}) mod ${m}.`, answer: ans, unit: '', hints: [`${a} + ${b} = ${a + b}.`, `Montako kertaa ${m} mahtuu lukuun ${a + b}?`, `Paljonko jää yli?`], solution: `${a + b} mod ${m} = ${ans}.` };
+  }
+  const p = randInt(10, 24), r = randInt(3, 10), s = randInt(2, 7), to = randInt(1, 4);
+  const ans = p + 2 * r + s - to;
+  return { id: uid('u'), topic: 'uusi_saanto', tier, tag: 'Tehoindeksi', text: `Koripallon tehoindeksi lasketaan: Pisteet + 2 · Levypallot + Syötöt − Menetykset.\n\nOlli: ${p} p, ${r} levyä, ${s} syöttöä, ${to} menetystä. Laske tehoindeksi.`, answer: ans, unit: '', hints: ['Kerro levypallot ensin kahdella.', `${p} + ${2 * r} + ${s} − ${to}.`, 'Laske tarkasti vasemmalta oikealle.'], solution: `${p} + 2·${r} + ${s} − ${to} = ${ans}.` };
+}
+
+function getQuestionFor(topic, targetTier, excludeIds = new Set()) {
+  if (topic === 'paassalasku') return genPaassalasku(targetTier);
+  const pool = STATIC_QUESTIONS.filter(q => q.topic === topic && q.tier === targetTier && !excludeIds.has(q.id) && !state.recentIds.includes(q.id));
+  // Mix ~55% dynamic / 45% static when static available
+  if (pool.length > 0 && Math.random() < 0.5) {
+    return pick(pool);
+  }
+  if (topic === 'sanalliset') return genSanalliset(targetTier);
+  if (topic === 'logiikka') return genLogiikka(targetTier);
+  return genUusiSaanto(targetTier);
+}
+
+/* ============================================================================
+   5. STATE, MIGRATION & ADAPTIVE LOGIC
+   ============================================================================ */
+function defaultSkills() {
+  const s = {};
+  for (const k of Object.keys(TOPICS)) {
+    s[k] = { tier: TOPICS[k].defaultTier, cleanStreak: TOPICS[k].defaultClean, struggle: 0, recent: [], correct: 0, total: 0 };
+  }
+  return s;
+}
+
+function defaultState() {
+  return {
+    xp: 0, streak: 0, longestStreak: 0, freezeTokens: 2, lastActiveDate: null,
+    dailyCounts: {}, dailyGoalAwarded: {}, manualDayMode: null,
+    skills: defaultSkills(),
+    mistakes: [], // { id, q, stage, intervalDays, nextDue }
+    recentIds: [],
+    overtimeSolved: 0, threePtSolved: 0, retryMastered: 0,
+    badges: [], examHistory: [], soundOn: true
+  };
+}
+
+let state = loadState();
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return { ...defaultState(), ...p, skills: { ...defaultSkills(), ...(p.skills || {}) } };
+    }
+    // Migrate from any earlier matikka_areena / matikka-areena key
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && (k.startsWith('matikka_areena') || k.startsWith('matikka-areena')) && k !== STORAGE_KEY) {
+        const old = JSON.parse(localStorage.getItem(k) || '{}');
+        const st = { ...defaultState(), ...old, skills: { ...defaultSkills(), ...(old.skills || {}) } };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+        return st;
+      }
+    }
+  } catch (e) { /* ignore */ }
+  return defaultState();
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
+}
+
+function checkStreakOnLoad() {
+  const today = getLocalDateStr();
+  if (!state.lastActiveDate || state.lastActiveDate === today) return;
+  const diff = daysBetween(state.lastActiveDate, today);
+  if (diff <= 1) return;
+  let missed = 0;
+  for (let i = 1; i < diff; i++) {
+    if (!LIGHT_DATES.has(addDays(state.lastActiveDate, i))) missed++;
+  }
+  if (missed === 0) return;
+  if (state.freezeTokens >= missed) {
+    state.freezeTokens -= missed;
+    state.lastActiveDate = addDays(today, -1);
+    saveState();
+    setTimeout(() => showToast(`🛡️ Aikalisä pelasti ${state.streak} pv putkesi!`), 600);
+  } else {
+    state.streak = 0;
+    state.lastActiveDate = null;
+    saveState();
+  }
+}
+
+function getTodayMode() { return DAY_MODES[state.manualDayMode || getAutoDayMode(getLocalDateStr())]; }
+function getTodayCount() { return state.dailyCounts[getLocalDateStr()] || 0; }
+function getDueMistakes() { const t = getLocalDateStr(); return state.mistakes.filter(m => m.nextDue <= t); }
+
+function getRankInfo(xp) {
+  let cur = RANKS[0], next = null;
+  for (let i = 0; i < RANKS.length; i++) {
+    if (xp >= RANKS[i].xp) { cur = RANKS[i]; next = RANKS[i + 1] || null; }
+  }
+  const pct = next ? Math.min(100, Math.round(((xp - cur.xp) / (next.xp - cur.xp)) * 100)) : 100;
+  return { cur, next, pct };
+}
+
+function updateAdaptiveSkill(topic, isCorrect, hintsUsed) {
+  const sk = state.skills[topic];
+  sk.total++;
+  if (isCorrect) sk.correct++;
+  sk.recent.push(isCorrect ? 1 : 0);
+  if (sk.recent.length > 10) sk.recent.shift();
+
+  let msg = null;
+  if (isCorrect && hintsUsed === 0) {
+    sk.cleanStreak += 1;
+    sk.struggle = 0;
+    const need = TIERS[sk.tier].needClean;
+    if (sk.tier < 4 && sk.cleanStreak >= need) {
+      sk.tier += 1;
+      sk.cleanStreak = 0;
+      const t = TIERS[sk.tier];
+      msg = `${t.icon} ${t.name}! ${TOPICS[topic].name} nousi tasolle ${sk.tier}!`;
+      playTone('fanfare');
+    }
+  } else if (isCorrect && hintsUsed === 1) {
+    sk.struggle = 0;
+  } else if (isCorrect && hintsUsed >= 2) {
+    sk.cleanStreak = 0;
+    sk.struggle += 0.5;
+  } else {
+    sk.cleanStreak = 0;
+    sk.struggle += 1;
+    if (sk.struggle >= 2 && sk.tier > 1) {
+      sk.tier -= 1;
+      sk.struggle = 0;
+      const t = TIERS[sk.tier];
+      msg = `🏀 Haetaan rytmiä — ${TOPICS[topic].name}: ${t.name}. Pari varmaa koria alle!`;
+    }
+  }
+  return msg;
+}
+
+function addMistake(q) {
+  const exists = state.mistakes.find(m => m.q.text === q.text);
+  const tomorrow = addDays(getLocalDateStr(), 1);
+  if (exists) {
+    exists.stage = 0; exists.intervalDays = 1; exists.nextDue = tomorrow;
+  } else {
+    state.mistakes.push({ id: `m_${Date.now()}_${Math.random()}`, q: { ...q }, stage: 0, intervalDays: 1, nextDue: tomorrow });
+  }
+}
+
+function resolveMistake(qText, hintsUsed) {
+  const idx = state.mistakes.findIndex(m => m.q.text === qText);
+  if (idx === -1) return null;
+  const m = state.mistakes[idx];
+  const today = getLocalDateStr();
+  if (hintsUsed <= 1) {
+    if (m.stage === 0) { m.stage = 1; m.intervalDays = 3; m.nextDue = addDays(today, 3); return 'Seuraava kertaus +3 pv päästä.'; }
+    if (m.stage === 1) { m.stage = 2; m.intervalDays = 7; m.nextDue = addDays(today, 7); return 'Seuraava kertaus +7 pv päästä.'; }
+    state.mistakes.splice(idx, 1);
+    state.retryMastered++;
+    state.xp += 25;
+    return '🏆 Uusintaheitto HALLITTU! +25 XP bonus!';
+  }
+  m.stage = 0; m.intervalDays = 1; m.nextDue = addDays(today, 1);
+  return 'Kerrataan vielä huomenna!';
+}
+
+function checkBadges() {
+  const totC = Object.values(state.skills).reduce((s, x) => s + x.correct, 0);
+  const maxTier = Math.max(...Object.values(state.skills).map(x => x.tier));
+  const rules = {
+    first_basket: totC >= 1,
+    streak_3: state.longestStreak >= 3,
+    streak_7: state.longestStreak >= 7,
+    overtime: state.overtimeSolved >= 5,
+    word_tamer: state.skills.sanalliset.correct >= 15,
+    retry_win: state.retryMastered >= 1,
+    hot_hand: maxTier >= 3,
+    phyk_tier: maxTier >= 4,
+    pikamatsi: state.examHistory.length >= 1,
+    mental_machine: state.skills.paassalasku.correct >= 25,
+    three_pt: state.threePtSolved >= 3,
+    new_rule: state.skills.uusi_saanto.correct >= 10
+  };
+  for (const [id, ok] of Object.entries(rules)) {
+    if (ok && !state.badges.includes(id)) {
+      state.badges.push(id);
+      const b = BADGES.find(x => x.id === id);
+      if (b) setTimeout(() => showToast(`🏅 Uusi saavutus: ${b.name}!`), 500);
+    }
+  }
+}
+
+function recordDailyActivity() {
+  const today = getLocalDateStr();
+  state.dailyCounts[today] = (state.dailyCounts[today] || 0) + 1;
+  if (state.lastActiveDate !== today) {
+    if (state.lastActiveDate && daysBetween(state.lastActiveDate, today) === 1) state.streak++;
+    else state.streak = Math.max(1, state.streak);
+    state.lastActiveDate = today;
+    if (state.streak > state.longestStreak) state.longestStreak = state.streak;
+    if (state.streak % 7 === 0 && state.freezeTokens < 3) {
+      state.freezeTokens++;
+      showToast('🛡️ 7 pv putki! Sait +1 Aikalisän!');
+    }
+  }
+  const mode = getTodayMode();
+  if (state.dailyCounts[today] >= mode.target && !state.dailyGoalAwarded[today]) {
+    state.dailyGoalAwarded[today] = true;
+    state.xp += 40;
+    if (session) session.xpEarned += 40;
+    showToast('🎉 Päivän tavoite täynnä! +40 XP bonus!');
+  }
+}
+
+/* ============================================================================
+   6. SOUND, TOAST, MODAL, CLIPBOARD & NAV
+   ============================================================================ */
+let audioCtx = null;
+function playTone(type) {
+  if (!state.soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime, osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+    osc.connect(g); g.connect(audioCtx.destination);
+    if (type === 'correct') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.07);
+      osc.frequency.setValueAtTime(783.99, now + 0.14);
+      g.gain.setValueAtTime(0.14, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+      osc.start(now); osc.stop(now + 0.3);
+    } else if (type === 'wrong') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(190, now); osc.frequency.linearRampToValueAtTime(140, now + 0.18);
+      g.gain.setValueAtTime(0.07, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+      osc.start(now); osc.stop(now + 0.22);
+    } else if (type === 'fanfare') {
+      osc.type = 'triangle';
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => osc.frequency.setValueAtTime(f, now + i * 0.08));
+      g.gain.setValueAtTime(0.15, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+      osc.start(now); osc.stop(now + 0.48);
+    }
+  } catch (e) { /* ignore */ }
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+}
+
+let modalCb = null;
+function openModal(title, body, confirmTxt, cb, danger = false) {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-body').textContent = body;
+  const c = document.getElementById('modal-confirm');
+  c.textContent = confirmTxt;
+  c.className = `btn btn-sm ${danger ? 'btn-danger' : 'btn-primary'}`;
+  modalCb = cb;
+  document.getElementById('modal-backdrop').classList.add('open');
+}
+function closeModal() { document.getElementById('modal-backdrop').classList.remove('open'); modalCb = null; }
+document.getElementById('modal-cancel').onclick = closeModal;
+document.getElementById('modal-confirm').onclick = () => { const f = modalCb; closeModal(); if (f) f(); };
+
+function copyText(text) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+  } catch (e) {
+    if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+  }
+}
+
+function updateHeader() {
+  document.getElementById('hdr-streak').textContent = state.streak;
+  document.getElementById('hdr-xp').textContent = state.xp;
+  document.getElementById('btn-sound').textContent = state.soundOn ? '🔊' : '🔇';
+  document.getElementById('nav-due-dot').style.display = getDueMistakes().length > 0 ? 'block' : 'none';
+}
+document.getElementById('btn-sound').onclick = () => { state.soundOn = !state.soundOn; saveState(); updateHeader(); if (state.soundOn) playTone('correct'); };
+
+function switchTab(tab) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById(`view-${tab}`).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.getElementById('bottom-nav').classList.remove('hidden');
+  document.getElementById('main-content').classList.remove('session-active');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  if (tab === 'koti') renderKoti();
+  if (tab === 'treeni') renderTreeni();
+  if (tab === 'ohjelma') renderOhjelma();
+  if (tab === 'pelikirja') renderPelikirja();
+  if (tab === 'tilastot') renderTilastot();
+}
+document.querySelectorAll('.nav-item').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+
+/* ============================================================================
+   7. ANSWER NORMALIZATION (Decimals, Fractions, Units)
+   ============================================================================ */
+function parseNumericOrFraction(str) {
+  const s = String(str || '').trim().replace(/\s+/g, '').replace(',', '.')
+    .replace(/(euroa|eur|€|pistettä|p|cm²|m²|cm|mm|km|m|kg|g|dl|l|min|h|s|kpl|vk|v|vuotta|tuntia|sivua|ottelua|%|°)+$/i, '');
+  if (!s) return NaN;
+  if (s.includes('/')) {
+    const parts = s.split('/');
+    if (parts.length !== 2) return NaN;
+    const a = parseFloat(parts[0]), b = parseFloat(parts[1]);
+    return (b && !Number.isNaN(a) && !Number.isNaN(b)) ? a / b : NaN;
+  }
+  return parseFloat(s);
+}
+
+function checkAnswer(raw, expected) {
+  const expNum = typeof expected === 'number' ? expected : parseNumericOrFraction(expected);
+  const rawNum = parseNumericOrFraction(raw);
+  if (!Number.isNaN(expNum) && !Number.isNaN(rawNum)) {
+    return Math.abs(rawNum - expNum) < 1e-4;
+  }
+  return String(raw || '').trim().toLowerCase() === String(expected).trim().toLowerCase();
+}
+
+/* ============================================================================
+   8. RENDER: KOTI
+   ============================================================================ */
+function renderKoti() {
+  const now = new Date();
+  const exam = new Date(EXAM_ISO);
+  const diffMs = Math.max(0, exam - now);
+  const dLeft = Math.floor(diffMs / 86400000);
+  const hLeft = Math.floor((diffMs % 86400000) / 3600000);
+
+  const mode = getTodayMode();
+  const count = getTodayCount();
+  const pct = Math.min(100, Math.round((count / mode.target) * 100));
+  const isDone = count >= mode.target;
+  const rank = getRankInfo(state.xp);
+  const due = getDueMistakes().length;
+
+  document.getElementById('view-koti').innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:12px;">
+      <div>
+        <div class="text-xs text-muted fw-700">${rank.cur.icon} ${rank.cur.title.toUpperCase()} • ${state.xp} XP</div>
+        <h1>Moro Olli! 🏀</h1>
+      </div>
+      <div class="badge b-orange" style="font-size:0.78rem; padding:6px 10px;">
+        ⏳ ${dLeft} pv ${hLeft} h kokeeseen
+      </div>
+    </div>
+
+    <div class="milestones-ribbon">
+      <div class="ms-chip"><strong>17.1.2027</strong>Haku päättyy</div>
+      <div class="ms-chip"><strong>27.1. & 29.1.</strong>Urheilukokeet</div>
+      <div class="ms-chip"><strong>3.2. klo 8.00</strong>Matikkakoe (PHYK)</div>
+    </div>
+
+    <div class="card ${isDone ? 'card-overtime' : 'card-hero'}">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+        <span class="fw-800" style="font-size:1.05rem;">${isDone ? '🔥 YLIAIKA 1.5× XP!' : 'Päivän treeni'}</span>
+        <span class="badge ${isDone ? 'b-gold' : 'b-green'}">${count} / ${mode.target} tehtävää</span>
+      </div>
+      <p class="text-xs text-muted">
+        ${isDone ? 'Tavoite täynnä! Lisätehtävät antavat tänään 1.5× XP.' : `Lämmittely → Pelikunto → Kolmosheitto (${mode.time}).`}
+      </p>
+      <div class="progress-track" style="margin:10px 0;">
+        <div class="progress-fill" style="width:${pct}%; ${isDone ? 'background:var(--gold);' : ''}"></div>
+      </div>
+
+      <div class="mode-toggle">
+        ${Object.values(DAY_MODES).map(m => `
+          <button class="mode-btn ${mode.id === m.id ? 'active' : ''}" onclick="setDayMode('${m.id}')">
+            ${m.label}<br><span style="font-weight:500; opacity:0.8; font-size:0.68rem;">${m.target} kpl</span>
+          </button>
+        `).join('')}
+      </div>
+
+      <button class="btn ${isDone ? 'btn-overtime' : 'btn-primary'}" onclick="startDailyWorkout(${isDone})">
+        ${isDone ? '⚡ Pelaa yliaikaa (+1.5× XP)' : (count > 0 ? '▶ Jatka päivän treeniä' : '🏀 Aloita päivän treeni')}
+      </button>
+    </div>
+
+    ${due > 0 ? `
+      <button class="list-btn" style="border-color:rgba(244,63,94,0.45); background:rgba(244,63,94,0.06);" onclick="startMistakesSession(false)">
+        <div class="list-btn-icon" style="border-color:rgba(244,63,94,0.35);">🔁</div>
+        <div class="list-btn-body">
+          <div class="list-btn-title">Uusintaheitot <span class="badge b-rose">${due} tänään</span></div>
+          <div class="list-btn-sub">Fiksu kertaus (1 → 3 → 7 pv). Oikein 0–1 vihjeellä!</div>
+        </div>
+        <div class="list-btn-arrow">›</div>
+      </button>
+    ` : ''}
+
+    <div class="section-title">
+      <h2>Omat taitotasot</h2>
+      <span class="text-xs text-muted">🛡️ ${state.freezeTokens} aikalisää</span>
+    </div>
+
+    <div class="grid-2">
+      ${Object.values(TOPICS).map(t => {
+        const sk = state.skills[t.id];
+        const ti = TIERS[sk.tier];
+        const prog = ti.needClean ? Math.round((sk.cleanStreak / ti.needClean) * 100) : 100;
+        return `
+          <button class="skill-card" onclick="startTopicSession('${t.id}', 5)">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:1.3rem;">${t.icon}</span>
+              <span class="badge ${ti.badgeCls}">${ti.icon} T${sk.tier}</span>
+            </div>
+            <div class="fw-700" style="font-size:0.9rem;">${t.name}</div>
+            <div class="text-xs" style="color:${ti.color}; font-weight:700;">${ti.name}</div>
+            <div class="progress-track" style="height:5px; margin-top:2px;">
+              <div class="progress-fill" style="width:${prog}%; background:${ti.color};"></div>
+            </div>
+            <div class="text-xs text-dim" style="font-size:0.66rem;">
+              ${ti.needClean ? `Seuraavaan: ${sk.cleanStreak}/${ti.needClean} puhdasta` : 'Huipputaso saavutettu!'}
+            </div>
+          </button>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+function setDayMode(id) { state.manualDayMode = id; saveState(); renderKoti(); }
+
+/* ============================================================================
+   9. RENDER: TREENI
+   ============================================================================ */
+function renderTreeni() {
+  const due = getDueMistakes().length;
+  const totalM = state.mistakes.length;
+
+  document.getElementById('view-treeni').innerHTML = `
+    <h1 style="margin-bottom:4px;">Harjoituskenttä 🏀</h1>
+    <p class="text-sm text-muted" style="margin-bottom:14px;">Vaikeustaso säätyy automaattisesti osaamisesi mukaan.</p>
+
+    <div class="section-title"><h2>1. Vapaa aihekohtainen treeni (5 kpl)</h2></div>
+    ${Object.values(TOPICS).map(t => {
+      const sk = state.skills[t.id], ti = TIERS[sk.tier];
+      return `
+        <button class="list-btn" onclick="startTopicSession('${t.id}', 5)">
+          <div class="list-btn-icon">${t.icon}</div>
+          <div class="list-btn-body">
+            <div class="list-btn-title">${t.full} <span class="badge ${ti.badgeCls}">${ti.icon} ${ti.name}</span></div>
+            <div class="list-btn-sub">Oikein: ${sk.correct}/${sk.total} • ${ti.needClean ? `Nousuun ${sk.cleanStreak}/${ti.needClean} puhdasta` : 'Huipputaso!'}</div>
+          </div>
+          <div class="list-btn-arrow">›</div>
+        </button>
+      `;
+    }).join('')}
+
+    <div class="section-title"><h2>2. Fiksu kertaus</h2></div>
+    <button class="list-btn" onclick="startMistakesSession(${due === 0 && totalM > 0})">
+      <div class="list-btn-icon">🔁</div>
+      <div class="list-btn-body">
+        <div class="list-btn-title">Uusintaheitot <span class="badge ${due ? 'b-rose' : 'b-muted'}">${due} tänään</span></div>
+        <div class="list-btn-sub">
+          ${due > 0 ? 'Tänään vuorossa olevat kertaukset (1 → 3 → 7 pv).'
+            : totalM > 0 ? `${totalM} tulossa myöhemmin. Napauta harjoitellaksesi etukäteen!`
+            : 'Jono on tyhjä! Hienoa työtä.'}
+        </div>
+      </div>
+      <div class="list-btn-arrow">›</div>
+    </button>
+
+    <div class="section-title"><h2>3. Ajastetut harjoituskokeet</h2></div>
+    <p class="text-xs text-muted" style="margin-bottom:9px;">Ei vihjeitä eikä adaptiivista säätöä kokeen aikana. Voit hyppiä tehtävien välillä ja liputtaa vaikeat 🚩.</p>
+    <button class="list-btn" onclick="confirmExam('Pikamatsi', 20, 8)">
+      <div class="list-btn-icon">⚡</div>
+      <div class="list-btn-body"><div class="list-btn-title">Pikamatsi <span class="badge b-sky">20 min</span></div><div class="list-btn-sub">8 tehtävää • Sopii arki-iltaan</div></div>
+      <div class="list-btn-arrow">›</div>
+    </button>
+    <button class="list-btn" onclick="confirmExam('Puoliaika', 45, 16)">
+      <div class="list-btn-icon">⏱️</div>
+      <div class="list-btn-body"><div class="list-btn-title">Puoliaika <span class="badge b-gold">45 min</span></div><div class="list-btn-sub">16 tehtävää • Viikonlopputesti</div></div>
+      <div class="list-btn-arrow">›</div>
+    </button>
+    <button class="list-btn" style="border-color:rgba(249,115,22,0.4);" onclick="confirmExam('PHYK-simulaatio', 90, 24)">
+      <div class="list-btn-icon" style="border-color:rgba(249,115,22,0.4);">🏆</div>
+      <div class="list-btn-body"><div class="list-btn-title">PHYK-simulaatio <span class="badge b-orange">90 min</span></div><div class="list-btn-sub">24 tehtävää • Täysi kokeen pituus!</div></div>
+      <div class="list-btn-arrow">›</div>
+    </button>
+  `;
+}
+
+function confirmExam(name, mins, count) {
+  openModal(`Aloita ${name}?`, `Aikaa ${mins} min, ${count} tehtävää. Kynä, kumi, viivain ja paperia esiin — ei laskinta tai vihjeitä!`, 'Aloita koe', () => startExam(name, mins, count));
+}
+
+/* ============================================================================
+   10. RENDER: OHJELMA & PELIKIRJA
+   ============================================================================ */
+function renderOhjelma() {
+  const today = getLocalDateStr();
+  const weeks = [
+    { t: 'Viikko 1: Joululoman startti', r: '21.12.–27.12.2026', s: '2026-12-21', e: '2026-12-27', f: 'L-P-L-T -taktiikka tutuksi ja rytmi päälle.', n: [['24.–26.12.', '🎄 Joulun kevyet lepopäivät (5 kpl / putki suojattu).']] },
+    { t: 'Viikko 2: Sanallisten pohja', r: '28.12.–3.1.2027', s: '2026-12-28', e: '2027-01-03', f: 'Koris- ja arjen sanalliset + päässälasku.', n: [['31.12.–1.1.', '🎆 Uudenvuoden kevyet päivät (5 kpl).'], ['Su 3.1.', '⚡ Suositus: Pikamatsi (20 min).']] },
+    { t: 'Viikko 3: Koulu alkaa & Logiikka', r: '4.1.–10.1.2027', s: '2027-01-04', e: '2027-01-10', f: 'Arkirytmi (7 kpl/pv) + geometria ja kuviot.', n: [['To 7.1.', '🎒 Koulu alkaa — tavoite vaihtuu 7 tehtävään.']] },
+    { t: 'Viikko 4: Uudet säännöt & Haku', r: '11.1.–17.1.2027', s: '2027-01-11', e: '2027-01-17', f: 'PHYK:n "Uusi sääntö" ja tasonnosto.', n: [['Su 17.1.', '📌 TÄRKEÄ: Sähköinen haku PHYK:hon päättyy!'], ['La/Su', '⏱️ Suositus: Puoliaika-koe (45 min).']] },
+    { t: 'Viikko 5: Kenraaliharjoitus', r: '18.1.–25.1.2027', s: '2027-01-18', e: '2027-01-25', f: 'Uusintaheitot puhtaiksi ja ajanhallinta.', n: [['La/Su', '🏆 Suositus: Täysi PHYK-simulaatio (90 min)!']] },
+    { t: 'Viikko 6: Urheilukoeviikko (KEVENNYS)', r: '26.1.–1.2.2027', s: '2027-01-26', e: '2027-02-01', taper: true, f: 'Pääpaino urheilutesteissä! Matikka vain ylläpitävänä (5 kpl).', n: [['Ke 27.1.', '🏃 PHYK urheilun soveltuvuuskoe (osa 1).'], ['Pe 29.1.', '🏀 PHYK urheilun soveltuvuuskoe (osa 2).']] },
+    { t: 'Finaali: Koepäivä!', r: '2.2.–3.2.2027', s: '2027-02-02', e: '2027-02-03', taper: true, f: 'Lepo, pelikirjan vilkaisu ja hyvät yöunet.', n: [['Ti 2.2.', '😴 Kevyt päivä (5 kpl). Pakkaa kynä, kumi, viivain.'], ['Ke 3.2.', '🏆 KOE KLO 8.00–10.00! Pietari Hannikaisen tie 6.'], ['18.2. / 24.3.', '📌 Uusintakoe (sairastap.) 18.2.2027, tulokset 24.3.2027.']] }
+  ];
+  document.getElementById('view-ohjelma').innerHTML = `
+    <h1 style="margin-bottom:4px;">6 viikon pelisuunnitelma 📅</h1>
+    <p class="text-sm text-muted" style="margin-bottom:14px;">Urheilukoeviikon kevennys ja joulupäivät on huomioitu automaattisesti.</p>
+    ${weeks.map(w => {
+      const cur = today >= w.s && today <= w.e, done = today > w.e;
+      return `<div class="card week-card ${cur ? 'current' : done ? 'done' : w.taper ? 'taper' : ''}">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;">
+          <h3>${w.t}</h3>${cur ? '<span class="badge b-orange">NYT</span>' : done ? '<span class="badge b-green">✓</span>' : ''}
+        </div>
+        <div class="text-xs text-muted fw-700" style="margin-bottom:5px;">${w.r}</div>
+        <p class="text-sm" style="margin-bottom:7px;">${w.f}</p>
+        ${w.n.map(([d, x]) => `<div class="ms-row"><div class="ms-date">${d}</div><div>${x}</div></div>`).join('')}
+      </div>`;
+    }).join('')}
+  `;
+}
+
+function renderPelikirja() {
+  document.getElementById('view-pelikirja').innerHTML = `
+    <h1 style="margin-bottom:4px;">Ollin Pelikirja 📘</h1>
+    <p class="text-sm text-muted" style="margin-bottom:14px;">Näin purat sanalliset tehtävät ja hallitset kokeen.</p>
+
+    <div class="card card-hero">
+      <h2 style="margin-bottom:10px;">L-P-L-T -menetelmä sanallisiin</h2>
+      <div class="pb-step"><div class="pb-letter">L</div><div><strong>Lue kahdesti</strong><br><span class="text-sm text-muted">Alleviivaa MITÄ kysytään ja bongaa harhautustiedot (esim. turha keskipituus).</span></div></div>
+      <div class="pb-step"><div class="pb-letter">P</div><div><strong>Piirrä & poimi tiedot</strong><br><span class="text-sm text-muted">Kirjoita luvut paperille. Piirrä palkit (1 osa vs. 3 osaa) tai aikajana.</span></div></div>
+      <div class="pb-step"><div class="pb-letter">L</div><div><strong>Laske vaiheittain</strong><br><span class="text-sm text-muted">Kirjoita välivaiheet selkeästi. Jos jumitut, kulje lopusta alkuun!</span></div></div>
+      <div class="pb-step" style="margin-bottom:0;"><div class="pb-letter">T</div><div><strong>Tarkista järkevyys</strong><br><span class="text-sm text-muted">Vastasitko oikeaan asiaan (esim. ohi menneet eikä osumat)?</span></div></div>
+      <div class="solution-box" style="margin-top:12px;"><strong>Esimerkki:</strong> "Vihko ja penaali maksavat 17 €, 2 vihkoa + penaali, penaali 5 € kalliimpi." → Ota 5 € pois = 12 €. 3 vihkoa = 12 € → 1 vihko = 4 €. Tarkistus: 4+4+9 = 17 €!</div>
+    </div>
+
+    <div class="card">
+      <h2>Pikakaavat & muistilista</h2>
+      <div class="formula-grid">
+        <div class="formula-box"><strong>Prosentit</strong>50 % = ½ (÷ 2)<br>25 % = ¼ (÷ 4)<br>10 % = ÷ 10<br>20 % = ÷ 5</div>
+        <div class="formula-box"><strong>Yksiköt</strong>1 km = 1000 m<br>1 m = 100 cm<br>1 kg = 1000 g<br>1 h = 60 min</div>
+        <div class="formula-box"><strong>Geometria</strong>Piiri = sivut +<br>Ala = a · b<br>Kolmio = 180°<br>Kello = 360°</div>
+        <div class="formula-box"><strong>Matka & ka.</strong>Matka = v · t<br>Aika = s ÷ v<br>Summa = ka · kpl<br>Sulut → × ÷ → + −</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Koepäivän taktiikka (3.2.2027 klo 8.00)</h2>
+      <ul class="text-sm text-muted" style="padding-left:18px; margin:0; line-height:1.6;">
+        <li><strong style="color:var(--text);">Välineet:</strong> 2 lyijykynää, kumi, viivain. <strong style="color:var(--rose);">Laskin kielletty!</strong></li>
+        <li><strong style="color:var(--text);">Älä jumitu:</strong> Jos tehtävä ei aukea 3 minuutissa, merkkaa se ja jatka eteenpäin. Palaa lopussa.</li>
+        <li><strong style="color:var(--text);">Kerää varmat pisteet:</strong> Täydellisyyttä ei vaadita — jokainen selkeä välivaihe voi tuoda osapisteitä.</li>
+      </ul>
+    </div>
+  `;
+}
+
+/* ============================================================================
+   11. RENDER: TILASTOT & VANHEMMALLE
+   ============================================================================ */
+function renderTilastot() {
+  const rank = getRankInfo(state.xp);
+  const totC = Object.values(state.skills).reduce((s, x) => s + x.correct, 0);
+  const totT = Object.values(state.skills).reduce((s, x) => s + x.total, 0);
+  const acc = totT ? Math.round((totC / totT) * 100) : 0;
+
+  document.getElementById('view-tilastot').innerHTML = `
+    <h1 style="margin-bottom:12px;">Tilastot & Taitoprofiili 📊</h1>
+
+    <div class="card card-hero">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+        <div class="fw-800" style="font-size:1.15rem;">${rank.cur.icon} ${rank.cur.title}</div>
+        <div class="badge b-sky">${state.xp} XP</div>
+      </div>
+      <div class="text-xs text-muted" style="margin-bottom:8px;">
+        ${rank.next ? `Seuraava: <strong>${rank.next.title}</strong> (${rank.next.xp - state.xp} XP jäljellä)` : 'Huipputaso saavutettu!'}
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:${rank.pct}%; background:var(--sky);"></div></div>
+      <div class="grid-2" style="margin-top:12px; text-align:center;">
+        <div style="background:#0b1120; padding:9px; border-radius:11px; border:1px solid var(--border);">
+          <div class="fw-800" style="font-size:1.25rem; color:var(--green);">${totC}</div>
+          <div class="text-xs text-muted">Oikein (${acc} %)</div>
+        </div>
+        <div style="background:#0b1120; padding:9px; border-radius:11px; border:1px solid var(--border);">
+          <div class="fw-800" style="font-size:1.25rem; color:var(--gold);">🔥 ${state.streak} <span class="text-xs text-muted">(enn. ${state.longestStreak})</span></div>
+          <div class="text-xs text-muted">Putki (🛡️ ${state.freezeTokens})</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Adaptiivinen taitoprofiili</h2>
+      <p class="text-xs text-muted" style="margin-bottom:12px;">Vihreä kaista (70–80 %) on <strong>optimaalinen kehitysalue</strong> — riittävästi onnistumisia ja sopivasti haastetta.</p>
+      ${Object.values(TOPICS).map(t => {
+        const sk = state.skills[t.id], ti = TIERS[sk.tier];
+        const rLen = sk.recent.length;
+        const rPct = rLen ? Math.round((sk.recent.reduce((a, b) => a + b, 0) / rLen) * 100) : 0;
+        return `
+          <div style="margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--border);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="fw-700 text-sm">${t.icon} ${t.name}</span>
+              <span class="badge ${ti.badgeCls}">${ti.icon} T${sk.tier}: ${ti.name}</span>
+            </div>
+            <div style="display:flex; justify-content:space-between;" class="text-xs text-muted">
+              <span>Nykyvire (viim. ${rLen}/10): <strong style="color:var(--text);">${rLen ? rPct + ' %' : '–'}</strong></span>
+              <span>${ti.needClean ? `Nousuun ${sk.cleanStreak}/${ti.needClean} puhdasta` : 'Huipputaso!'}</span>
+            </div>
+            <div class="vire-track">
+              <div class="vire-zone" title="70–80 % optimaalinen alue"></div>
+              <div class="vire-fill" style="width:${rPct}%; background:${ti.color};"></div>
+              ${rLen ? `<div class="vire-marker" style="left:${rPct}%;"></div>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+
+    <div class="card">
+      <h2>Saavutukset (${state.badges.length} / ${BADGES.length})</h2>
+      <div class="badges-grid">
+        ${BADGES.map(b => `
+          <div class="badge-tile ${state.badges.includes(b.id) ? 'unlocked' : ''}">
+            <div class="badge-tile-icon">${b.icon}</div>
+            <div class="badge-tile-name">${b.name}</div>
+            <div class="badge-tile-desc">${b.desc}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Vanhemmalle</h2>
+      <details class="acc">
+        <summary><span>⚙️ Kalibroi taitotasot käsin</span><span class="text-xs text-muted">Avaa</span></summary>
+        <div style="margin-top:10px; display:flex; flex-direction:column; gap:8px;">
+          ${Object.values(TOPICS).map(t => `
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="text-sm fw-700">${t.icon} ${t.name}</span>
+              <select class="tier-select" onchange="manualSetTier('${t.id}', this.value)">
+                ${[1, 2, 3, 4].map(lv => `<option value="${lv}" ${state.skills[t.id].tier === lv ? 'selected' : ''}>T${lv}: ${TIERS[lv].name}</option>`).join('')}
+              </select>
+            </div>
+          `).join('')}
+        </div>
+      </details>
+      <div class="btn-row" style="margin-top:10px;">
+        <button class="btn btn-secondary btn-sm" onclick="exportBackup()">📥 Vie JSON</button>
+        <button class="btn btn-secondary btn-sm" onclick="document.getElementById('import-file').click()">📤 Tuo JSON</button>
+      </div>
+      <button class="btn btn-danger btn-sm" style="margin-top:8px;" onclick="confirmReset()">🗑️ Nollaa kaikki tiedot</button>
+    </div>
+  `;
+}
+
+function manualSetTier(topic, val) {
+  state.skills[topic].tier = Number(val);
+  state.skills[topic].cleanStreak = 0;
+  state.skills[topic].struggle = 0;
+  saveState();
+  renderTilastot();
+  showToast(`${TOPICS[topic].name} asetettu tasolle ${val}.`);
+}
+
+function exportBackup() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `matikka-welho-varmuuskopio-${getLocalDateStr()}.json`; a.click();
+  URL.revokeObjectURL(url);
+  showToast('Varmuuskopio ladattu!');
+}
+
+document.getElementById('import-file').onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      if (typeof parsed.xp !== 'number' || !parsed.skills) throw new Error('Invalid');
+      state = { ...defaultState(), ...parsed, skills: { ...defaultSkills(), ...parsed.skills } };
+      saveState(); updateHeader(); renderTilastot();
+      showToast('Varmuuskopio tuotu onnistuneesti!');
+    } catch (err) {
+      showToast('Virheellinen tiedosto!');
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+};
+
+function confirmReset() {
+  openModal('Nollaa kaikki tiedot?', 'Haluatko varmasti poistaa kaikki XP:t, putket, tasot ja saavutukset?', 'Jatka', () => {
+    openModal('Oletko täysin varma?', 'Tätä toimintoa ei voi perua. Kaikki edistyminen katoaa tältä laitteelta.', 'Kyllä, nollaa kaikki', () => {
+      state = defaultState(); saveState(); updateHeader(); renderTilastot();
+      showToast('Kaikki tiedot nollattu.');
+    }, true);
+  }, true);
+}
+
+/* ============================================================================
+   12. SESSION ENGINE (Workout Arc, Practice & Exam)
+   ============================================================================ */
+let session = null;
+let examTimer = null;
+
+function startDailyWorkout(isOvertime = false) {
+  const mode = getTodayMode();
+  const total = isOvertime ? 5 : Math.max(1, mode.target - getTodayCount());
+  const used = new Set();
+  const items = [];
+
+  // Pull up to 2 due mistakes first
+  const due = shuffle(getDueMistakes()).slice(0, Math.min(2, total));
+  due.forEach(m => {
+    used.add(m.q.id);
+    items.push({ ...m.q, role: 'uusinta', isMistake: true });
+  });
+
+  const rem = total - items.length;
+  // Topic mix: ~50% sanalliset, rest balanced
+  const topicQueue = [];
+  const nSan = Math.round(rem * 0.5);
+  for (let i = 0; i < nSan; i++) topicQueue.push('sanalliset');
+  const others = ['paassalasku', 'logiikka', 'uusi_saanto'];
+  for (let i = nSan; i < rem; i++) topicQueue.push(others[(i - nSan) % 3]);
+  const shuffledTopics = shuffle(topicQueue);
+
+  // Arc: 1-2 Lämmittely, middle Pelikunto, 1-2 Kolmosheitto
+  const nWarm = rem >= 5 ? 2 : rem >= 2 ? 1 : 0;
+  const nChal = rem >= 6 ? 2 : rem >= 3 ? 1 : 0;
+
+  shuffledTopics.forEach((topic, i) => {
+    const role = i < nWarm ? 'lammittely' : i >= rem - nChal ? 'kolmosheitto' : 'pelikunto';
+    const curT = state.skills[topic].tier;
+    const qTier = role === 'lammittely' ? Math.max(1, curT - 1) : role === 'kolmosheitto' ? Math.min(4, curT + 1) : curT;
+    const q = getQuestionFor(topic, qTier, used);
+    used.add(q.id);
+    items.push({ ...q, role, isMistake: false });
+  });
+
+  beginSession({ mode: 'practice', title: isOvertime ? 'Yliaika 🔥' : 'Päivän treeni', items });
+}
+
+function startTopicSession(topic, count = 5) {
+  const used = new Set();
+  const curT = state.skills[topic].tier;
+  const items = Array.from({ length: count }, (_, i) => {
+    const role = i === 0 ? 'lammittely' : i === count - 1 ? 'kolmosheitto' : 'pelikunto';
+    const qTier = role === 'lammittely' ? Math.max(1, curT - 1) : role === 'kolmosheitto' ? Math.min(4, curT + 1) : curT;
+    const q = getQuestionFor(topic, qTier, used);
+    used.add(q.id);
+    return { ...q, role, isMistake: false };
+  });
+  beginSession({ mode: 'practice', title: TOPICS[topic].full, items });
+}
+
+function startMistakesSession(ahead = false) {
+  const list = ahead ? state.mistakes : getDueMistakes();
+  if (list.length === 0) { showToast('Ei uusintaheittoja jonossa! 🎉'); return; }
+  const items = shuffle(list).slice(0, 8).map(m => ({ ...m.q, role: 'uusinta', isMistake: true }));
+  beginSession({ mode: 'practice', title: 'Uusintaheitot 🔁', items });
+}
+
+function startExam(name, mins, count) {
+  const used = new Set();
+  const nSan = Math.round(count * 0.45), nPaa = Math.round(count * 0.25), nLog = Math.round(count * 0.15), nUus = count - nSan - nPaa - nLog;
+  const build = (topic, n) => Array.from({ length: n }, () => {
+    const t = Math.min(4, Math.max(1, state.skills[topic].tier + pick([-1, 0, 0, 1])));
+    const q = getQuestionFor(topic, t, used); used.add(q.id); return q;
+  });
+  const items = shuffle([...build('sanalliset', nSan), ...build('paassalasku', nPaa), ...build('logiikka', nLog), ...build('uusi_saanto', nUus)]);
+  beginSession({ mode: 'exam', title: name, items, totalSec: mins * 60, remSec: mins * 60, answers: {}, flagged: {} });
+}
+
+function beginSession(cfg) {
+  clearInterval(examTimer);
+  session = { ...cfg, idx: 0, hintsShown: 0, answered: false, wrongOnce: false, xpEarned: 0, correctCount: 0 };
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-session').classList.add('active');
+  document.getElementById('bottom-nav').classList.add('hidden');
+  document.getElementById('main-content').classList.add('session-active');
+
+  if (session.mode === 'exam') {
+    examTimer = setInterval(() => {
+      if (!session || session.mode !== 'exam') return clearInterval(examTimer);
+      session.remSec--;
+      const el = document.getElementById('exam-timer');
+      if (el) {
+        el.textContent = `${String(Math.floor(session.remSec / 60)).padStart(2, '0')}:${String(session.remSec % 60).padStart(2, '0')}`;
+        if (session.remSec <= 180) el.classList.add('low');
+      }
+      if (session.remSec <= 0) { clearInterval(examTimer); finishExam(); }
+    }, 1000);
+  }
+  renderSession();
+}
+
+function renderSession() {
+  const q = session.items[session.idx];
+  const isExam = session.mode === 'exam';
+  const topic = TOPICS[q.topic];
+  const skTier = TIERS[state.skills[q.topic].tier];
+  const role = ROLES[q.role || 'pelikunto'];
+  const total = session.items.length;
+  const pct = Math.round(((session.idx + (session.answered ? 1 : 0)) / total) * 100);
+  const isOT = !isExam && getTodayCount() >= getTodayMode().target;
+
+  document.getElementById('view-session').innerHTML = `
+    <div class="session-top">
+      <button class="icon-btn" onclick="confirmExit()" aria-label="Sulje">✕</button>
+      <div style="flex:1; text-align:center;">
+        <div class="text-xs fw-700 text-muted">${session.title}</div>
+        <div class="fw-800" style="font-size:0.95rem;">Tehtävä ${session.idx + 1} / ${total}</div>
+      </div>
+      ${isExam
+        ? `<div class="timer-pill ${session.remSec <= 180 ? 'low' : ''}" id="exam-timer">${String(Math.floor(session.remSec / 60)).padStart(2, '0')}:${String(session.remSec % 60).padStart(2, '0')}</div>`
+        : (isOT ? `<span class="badge b-gold">1.5× XP</span>` : `<span style="width:36px;"></span>`)}
+    </div>
+
+    ${!isExam
+      ? `<div class="progress-track" style="height:6px; margin-bottom:12px;"><div class="progress-fill" style="width:${pct}%"></div></div>`
+      : `<div class="exam-pills">${session.items.map((eq, i) => `<button class="exam-pill ${i === session.idx ? 'current' : ''} ${session.answers[eq.id] ? 'answered' : ''} ${session.flagged[eq.id] ? 'flagged' : ''}" onclick="jumpExam(${i})">${i + 1}</button>`).join('')}</div>`}
+
+    <div class="card">
+      <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div style="display:flex; gap:5px; flex-wrap:wrap;">
+          <span class="badge b-muted">${topic.icon} ${topic.name}</span>
+          <span class="badge ${skTier.badgeCls}">${skTier.icon} ${skTier.name}</span>
+          ${!isExam ? `<span class="badge ${role.cls}">${role.label}</span>` : ''}
+        </div>
+        ${isExam ? `<button class="btn btn-ghost btn-sm" style="width:auto; min-height:30px; padding:3px 9px; font-size:0.74rem; ${session.flagged[q.id] ? 'border-color:var(--gold); color:var(--gold);' : ''}" onclick="toggleFlag()">🚩 ${session.flagged[q.id] ? 'Merkitty' : 'Merkitse'}</button>` : ''}
+      </div>
+
+      <div class="paper-reminder">📝 Kynä & paperi esiin — ei laskinta</div>
+
+      <div class="question-text">${q.text}</div>
+      ${q.svg ? `<div class="svg-wrap">${q.svg}</div>` : ''}
+
+      <div class="answer-row">
+        <input type="text" inputmode="${q.topic === 'paassalasku' && q.tag === 'Murtoluvut' ? 'text' : 'decimal'}" autocomplete="off" class="answer-input" id="ans-input" placeholder="Vastaus..." value="${isExam ? (session.answers[q.id] || '') : ''}" ${!isExam && session.answered ? 'disabled' : ''} oninput="${isExam ? 'saveExamAns(this.value)' : ''}">
+        ${q.unit ? `<div class="answer-unit">${q.unit}</div>` : ''}
+      </div>
+
+      <div id="fb-area"></div>
+
+      ${!isExam ? `
+        ${q.hints.slice(0, session.hintsShown).map((h, i) => `<div class="hint-box"><div class="hint-label">Vihje ${i + 1} / ${q.hints.length}</div><div>${h}</div></div>`).join('')}
+        ${!session.answered ? `
+          <button class="btn btn-primary" onclick="submitPractice()">Tarkista vastaus</button>
+          <div class="btn-row" style="margin-top:9px;">
+            <button class="btn btn-sky btn-sm" ${session.hintsShown >= q.hints.length ? 'disabled' : ''} onclick="showHint()">💡 Vihje ${session.hintsShown}/${q.hints.length}</button>
+            <button class="btn btn-secondary btn-sm" onclick="askGemini()">✨ Kysy Geminiltä</button>
+          </div>
+          <button class="btn btn-ghost btn-sm" style="margin-top:8px;" onclick="skipPractice()">Ohita / Näytä ratkaisu</button>
+        ` : `
+          <button class="btn btn-success" onclick="nextPractice()">${session.idx + 1 < total ? 'Seuraava tehtävä →' : 'Katso yhteenveto 🏆'}</button>
+        `}
+      ` : `
+        <div class="btn-row" style="margin-top:8px;">
+          <button class="btn btn-secondary" ${session.idx === 0 ? 'disabled' : ''} onclick="jumpExam(${session.idx - 1})">← Edellinen</button>
+          ${session.idx + 1 < total
+            ? `<button class="btn btn-primary" onclick="jumpExam(${session.idx + 1})">Seuraava →</button>`
+            : `<button class="btn btn-success" onclick="confirmFinishExam()">Palauta koe ✓</button>`}
+        </div>
+        ${session.idx + 1 < total ? `<button class="btn btn-ghost btn-sm" style="margin-top:9px;" onclick="confirmFinishExam()">Palauta koe nyt</button>` : ''}
+      `}
+    </div>
+  `;
+  const inp = document.getElementById('ans-input');
+  if (inp && !isExam && !session.answered) inp.onkeydown = (e) => { if (e.key === 'Enter') submitPractice(); };
+}
+
+function showHint() {
+  const q = session.items[session.idx];
+  if (session.hintsShown < q.hints.length) {
+    const val = document.getElementById('ans-input')?.value || '';
+    session.hintsShown++;
+    renderSession();
+    const inp = document.getElementById('ans-input'); if (inp) inp.value = val;
+  }
+}
+
+function askGemini() {
+  const q = session.items[session.idx];
+  const prompt = `Olen 6.-luokkalainen ja harjoittelen PHYK:n matematiikkaluokan pääsykokeeseen (Matikka Welho -sovelluksessa). Älä kerro oikeaa vastausta, vaan anna vain yksi pieni vihje ja kysy minulta johdatteleva kysymys, jotta pääsen itse eteenpäin. Tehtävä:\n\n${q.text}`;
+  copyText(prompt);
+  showToast('Kopioitu leikepöydälle! ✨');
+}
+
+function submitPractice() {
+  const q = session.items[session.idx];
+  const raw = document.getElementById('ans-input')?.value || '';
+  if (!raw.trim()) { showToast('Kirjoita ensin vastaus!'); return; }
+
+  const ok = checkAnswer(raw, q.answer);
+  if (ok) {
+    session.answered = true;
+    session.correctCount++;
+    if (!q.id.startsWith('dyn_')) {
+      state.recentIds.push(q.id);
+      if (state.recentIds.length > 25) state.recentIds.shift();
+    }
+
+    const tierMsg = updateAdaptiveSkill(q.topic, true, session.hintsShown);
+    if (q.role === 'kolmosheitto') state.threePtSolved++;
+    let retryMsg = null;
+    if (q.isMistake) retryMsg = resolveMistake(q.text, session.hintsShown);
+
+    let xp = session.hintsShown === 0 ? 25 : session.hintsShown === 1 ? 18 : 12;
+    xp = Math.round(xp * (ROLES[q.role || 'pelikunto'].bonus));
+    const wasOT = getTodayCount() >= getTodayMode().target;
+    if (wasOT) { xp = Math.round(xp * 1.5); state.overtimeSolved++; }
+    state.xp += xp; session.xpEarned += xp;
+
+    recordDailyActivity();
+    checkBadges();
+    saveState(); updateHeader();
+    if (!tierMsg) playTone('correct');
+    else setTimeout(() => showToast(tierMsg), 200);
+
+    renderSession();
+    document.getElementById('ans-input').classList.add('correct');
+    document.getElementById('fb-area').innerHTML = `
+      <div class="feedback-box correct pop">
+        <div class="feedback-title">🏀 ${pick(['Sukka heilahti!', 'Kova suoritus!', 'Pallo pussiin!', 'Puhdas osuma!'])} +${xp} XP</div>
+        ${tierMsg ? `<div class="text-xs fw-700" style="color:var(--gold); margin-bottom:4px;">${tierMsg}</div>` : ''}
+        ${retryMsg ? `<div class="text-xs fw-700" style="color:var(--sky); margin-bottom:4px;">${retryMsg}</div>` : ''}
+        <div class="solution-box"><strong>Ratkaisu:</strong>\n${q.solution}</div>
+      </div>
+    `;
+  } else {
+    session.wrongOnce = true;
+    addMistake(q);
+    saveState(); updateHeader();
+    playTone('wrong');
+    const inp = document.getElementById('ans-input');
+    inp.classList.add('wrong'); setTimeout(() => inp.classList.remove('wrong'), 550);
+    document.getElementById('fb-area').innerHTML = `
+      <div class="feedback-box wrong">
+        <div class="feedback-title">Ohi meni, ei haittaa!</div>
+        <div class="text-sm">Kokeile uudelleen tai nappaa vihje. (Lisätty Uusintaheittoihin.)</div>
+      </div>
+    `;
+  }
+}
+
+function skipPractice() {
+  const q = session.items[session.idx];
+  session.answered = true;
+  addMistake(q);
+  const tierMsg = updateAdaptiveSkill(q.topic, false, 3);
+  saveState(); updateHeader();
+  if (tierMsg) setTimeout(() => showToast(tierMsg), 200);
+  renderSession();
+  document.getElementById('fb-area').innerHTML = `
+    <div class="feedback-box wrong">
+      <div class="feedback-title">Oikea vastaus: ${fmtFi(q.answer)} ${q.unit || ''}</div>
+      ${tierMsg ? `<div class="text-xs fw-700" style="color:var(--sky); margin-bottom:4px;">${tierMsg}</div>` : ''}
+      <div class="solution-box"><strong>Ratkaisu:</strong>\n${q.solution}</div>
+    </div>
+  `;
+}
+
+function nextPractice() {
+  if (session.idx + 1 < session.items.length) {
+    session.idx++; session.hintsShown = 0; session.answered = false; session.wrongOnce = false;
+    renderSession(); window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    playTone('fanfare');
+    const tot = session.items.length, pct = Math.round((session.correctCount / tot) * 100);
+    document.getElementById('view-session').classList.remove('active');
+    const sum = document.getElementById('view-summary'); sum.classList.add('active');
+    sum.innerHTML = `
+      <div class="card card-hero" style="text-align:center; padding:26px 16px;">
+        <div style="font-size:3rem; margin-bottom:6px;">${pct >= 80 ? '🏆' : pct >= 50 ? '🏀' : '💪'}</div>
+        <h1>Treeni paketissa!</h1>
+        <p class="text-sm text-muted" style="margin-top:4px;">${session.title} suoritettu.</p>
+        <div class="grid-2" style="margin:18px 0;">
+          <div style="background:#0b1120; padding:12px; border-radius:12px; border:1px solid var(--border);">
+            <div class="fw-800" style="font-size:1.45rem; color:var(--green);">${session.correctCount}/${tot}</div>
+            <div class="text-xs text-muted">Oikein (${pct} %)</div>
+          </div>
+          <div style="background:#0b1120; padding:12px; border-radius:12px; border:1px solid var(--border);">
+            <div class="fw-800" style="font-size:1.45rem; color:var(--gold);">+${session.xpEarned}</div>
+            <div class="text-xs text-muted">Ansaittu XP</div>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="switchTab('koti')">Takaisin etusivulle</button>
+      </div>
+    `;
+  }
+}
+
+function saveExamAns(v) {
+  const q = session.items[session.idx];
+  session.answers[q.id] = v;
+  const p = document.querySelectorAll('.exam-pill')[session.idx];
+  if (p) p.classList.toggle('answered', v.trim().length > 0);
+}
+function toggleFlag() { const q = session.items[session.idx]; session.flagged[q.id] = !session.flagged[q.id]; renderSession(); }
+function jumpExam(i) { if (i >= 0 && i < session.items.length) { session.idx = i; renderSession(); } }
+function confirmFinishExam() {
+  const ans = Object.values(session.answers).filter(v => String(v || '').trim()).length;
+  const left = session.items.length - ans;
+  openModal('Palauta koe?', left ? `Vielä ${left} vastaamatonta tehtävää. Palautetaanko silti?` : 'Kaikkiin vastattu! Palautetaanko koe?', 'Palauta koe', finishExam);
+}
+function finishExam() {
+  clearInterval(examTimer);
+  const timeSec = Math.max(0, session.totalSec - session.remSec);
+  let score = 0;
+  const res = session.items.map(q => {
+    const raw = session.answers[q.id] || '';
+    const ok = checkAnswer(raw, q.answer);
+    state.skills[q.topic].total++;
+    if (ok) { score++; state.skills[q.topic].correct++; }
+    else addMistake(q);
+    return { q, raw, ok };
+  });
+  const tot = session.items.length, pct = Math.round((score / tot) * 100), xp = score * 20 + 50;
+  state.xp += xp;
+  state.examHistory.push({ date: getLocalDateStr(), name: session.title, score, tot, pct, timeSec });
+  recordDailyActivity(); checkBadges(); saveState(); updateHeader(); playTone('fanfare');
+
+  document.getElementById('view-session').classList.remove('active');
+  const sum = document.getElementById('view-summary'); sum.classList.add('active');
+  sum.innerHTML = `
+    <div class="card card-hero" style="text-align:center;">
+      <div class="badge b-orange" style="margin-bottom:6px;">${session.title}</div>
+      <h1>${score} / ${tot} (${pct} %)</h1>
+      <p class="text-sm text-muted">Aika: ${Math.floor(timeSec / 60)} min ${timeSec % 60} s • +${xp} XP</p>
+      <p class="text-xs text-muted">Väärät tehtävät lisättiin Uusintaheittoihin.</p>
+    </div>
+    <div class="section-title"><h2>Tehtävien tarkistus</h2></div>
+    ${res.map((r, i) => `
+      <details class="acc">
+        <summary><span>${r.ok ? '✅' : '❌'} ${i + 1}. ${r.q.tag}</span><span class="text-xs text-muted">${r.raw || '–'} → ${fmtFi(r.q.answer)} ${r.q.unit || ''}</span></summary>
+        <div class="text-sm" style="margin-top:8px; white-space:pre-line;">${r.q.text}</div>
+        <div class="solution-box"><strong>Ratkaisu:</strong>\n${r.q.solution}</div>
+      </details>
+    `).join('')}
+    <button class="btn btn-primary" style="margin-top:10px;" onclick="switchTab('koti')">Takaisin etusivulle</button>
+  `;
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function confirmExit() {
+  openModal('Lopeta harjoitus?', session.mode === 'exam' ? 'Keskeneräistä koetta ei tallenneta.' : 'Jo ratkaistut tehtävät ja XP on tallennettu.', 'Lopeta', () => {
+    clearInterval(examTimer); session = null; switchTab('koti');
+  });
+}
+
+window.onload = function () {
+  checkStreakOnLoad();
+  updateHeader();
+  renderKoti();
+};
+</script>
+</body>
+</html>
+```
